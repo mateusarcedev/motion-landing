@@ -60,7 +60,7 @@
   --pink:#a02f69; --pink-dim:rgba(160,47,105,.10);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
 body{background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;font-weight:450;line-height:1.65;letter-spacing:.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh;overflow-x:hidden;transition:background .25s ease,color .25s ease}
 ::selection{background:var(--mint);color:var(--bg)}
 img,video{display:block;max-width:100%}
@@ -448,6 +448,26 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
   .brand .dim,.brand .sep{display:none}
     .topbar .btn{display:none}
 }
+/* Gallery count & video slides */
+.gfilter-count{opacity:.65;font-size:.85em;margin-left:2px}
+.slide-video-wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#06080c}
+.slide-video{width:100%;height:100%;max-height:100%;object-fit:contain;display:block}
+.slide-zoom-video-btn{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:8px;background:rgba(14,14,14,.72);border:1px solid var(--line);color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;transition:background .2s ease,border-color .2s ease}
+.slide-zoom-video-btn:hover,.slide-zoom-video-btn:focus-visible{background:var(--surface-2);border-color:var(--mint);color:var(--mint)}
+
+/* FAQ Accordion */
+.faq-list{display:flex;flex-direction:column;gap:10px;max-width:860px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .2s ease,background .2s ease}
+.faq-item[open]{border-color:var(--mint-edge);background:var(--bg-soft)}
+.faq-q{list-style:none;cursor:pointer;padding:18px 22px;font-family:var(--sans);font-size:16px;font-weight:600;color:var(--fg);display:flex;align-items:center;justify-content:space-between;gap:16px;user-select:none}
+.faq-q::-webkit-details-marker{display:none}
+.faq-q::after{content:"+";font-family:var(--mono);font-size:18px;font-weight:400;color:var(--mint);flex-shrink:0;transition:transform .2s ease}
+.faq-item[open] .faq-q::after{content:"−"}
+.faq-q:focus-visible{outline:2px solid var(--mint);outline-offset:-2px;border-radius:var(--radius)}
+.faq-a{padding:0 22px 18px;color:var(--fg-dim);font-size:14px;line-height:1.7}
+.faq-a code{font-family:var(--mono);font-size:13px;padding:2px 6px;border-radius:4px;background:var(--surface-2);color:var(--fg)}
+.faq-a a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.faq-item,.faq-q::after,.slide-zoom-video-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -496,19 +516,22 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
 <section class="hero">
   <div class="hero-grid">
     <div>
-      <span class="tag"><span class="brand-dot"></span>open source · agent-powered framework</span>
+      <span class="tag"><span class="brand-dot"></span><span lang="en">Open source. Local execution. Creative freedom.</span></span>
       <h1>
         
-        <span lang="en" class="ln" style="--l:0"><i>Open-source code</i></span><span lang="en" class="ln" style="--l:1"><i>that becomes <em>cinema.</em></i></span>
+        <span lang="en" class="ln" style="--l:0"><i>From imagination</i></span><span lang="en" class="ln" style="--l:1"><i>to <em>motion.</em></i></span>
       </h1>
       <p class="lead">
         
-        <span lang="en">An <strong>open-source creative development framework</strong> and agent skills ecosystem. Build cinematic websites, 3D experiences, motion graphics, videos, and social content from code. Install locally, run with your preferred agent, and contribute back.</span>
+        <span lang="en">Create videos, animations, 3D experiences, websites and visual content with your favorite AI agent. Describe your idea and bring it to life.</span>
       </p>
       <div class="actions">
-        <a href="https://github.com/mateusarcedev/motion-studio" class="btn primary" rel="noopener"><span lang="en">view on github ↗</span></a>
-        <a href="#quickstart" class="btn"><span lang="en">install</span></a>
-        <a href="#credits" class="btn"><span lang="en">explore skills</span></a>
+        <a href="#quickstart" class="btn primary"><span lang="en">Start creating</span></a>
+        <a href="#work" class="btn"><span lang="en">Explore gallery</span></a>
+        <a href="https://github.com/mateusarcedev/motion-studio" class="btn" rel="noopener" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="hero-cmd" style="margin-top: 16px;">
+        <code class="hero-cmd-code" style="font-family: var(--mono); font-size: 13px; padding: 8px 14px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--fg); display: inline-block; max-width: 100%; overflow-wrap: anywhere;">npx @technomanceer/motion-studio init</code>
       </div>
     </div>
     <div class="console nle rv" id="nle" role="group" aria-label="MOTION video editor">
@@ -752,24 +775,36 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
   <!-- Filters Bar -->
   <div class="gallery-filters rv" role="tablist" aria-label="Filter productions by category">
     <button type="button" class="gfilter-btn active" data-filter="all" role="tab" aria-selected="true">
-      <span lang="en">All</span>
-    </button>
-    <button type="button" class="gfilter-btn" data-filter="carousels" role="tab" aria-selected="false">
-      <span lang="en">Carousels</span>
-    </button>
-    <button type="button" class="gfilter-btn" data-filter="3d-web" role="tab" aria-selected="false">
-      <span>3D &amp; Web</span>
+      <span lang="en">All</span><span class="gfilter-count" aria-hidden="true"></span>
     </button>
     <button type="button" class="gfilter-btn" data-filter="motion" role="tab" aria-selected="false">
-      <span>Motion</span>
+      <span>Motion Design</span><span class="gfilter-count" aria-hidden="true"></span>
     </button>
-    <button type="button" class="gfilter-btn" data-filter="posts" role="tab" aria-selected="false">
-      <span lang="en">Posts &amp; Stories</span>
+    <button type="button" class="gfilter-btn" data-filter="video" role="tab" aria-selected="false">
+      <span lang="en">Video Production</span><span class="gfilter-count" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="gfilter-btn" data-filter="web" role="tab" aria-selected="false">
+      <span lang="en">Web &amp; Interfaces</span><span class="gfilter-count" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="gfilter-btn" data-filter="3d" role="tab" aria-selected="false">
+      <span lang="en">3D Experiences</span><span class="gfilter-count" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="gfilter-btn" data-filter="carousels" role="tab" aria-selected="false">
+      <span lang="en">Carousels</span><span class="gfilter-count" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="gfilter-btn" data-filter="posts-stories" role="tab" aria-selected="false">
+      <span>Posts &amp; Stories</span><span class="gfilter-count" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="gfilter-btn" data-filter="visual-design" role="tab" aria-selected="false">
+      <span lang="en">Visual Design</span><span class="gfilter-count" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="gfilter-btn" data-filter="education" role="tab" aria-selected="false">
+      <span lang="en">Education &amp; Diagrams</span><span class="gfilter-count" aria-hidden="true"></span>
     </button>
   </div>
 
   <div class="gallery-grid" id="creationGallery">
-    <article class="gallery-card rv" data-category="carousels 3d-web" data-prod-id="travessia-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: TRAVESSIA — Social Carousel">
+    <article class="gallery-card rv" data-category="carousels 3d web" data-prod-id="travessia-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: TRAVESSIA — Social Carousel">
   <div class="gcard-header">
     <div class="gcard-meta-row">
       <span class="gcard-cat">Carousel / 3D Web</span>
@@ -785,35 +820,35 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     <div class="gcard-viewport" aria-live="polite">
       <div class="gcard-track">
         <div class="gcard-slide active" data-slide-index="0">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 1 of 5" data-col-id="travessia-carousel" data-slide-idx="0" data-src="/assets/carga-01/carousel-01.png" data-caption="Slide 01 / 05 — The Port and Arrival" data-alt="TRAVESSIA carousel slide 01: The Port">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 1 of 5" data-col-id="travessia-carousel" data-slide-idx="0" data-type="image" data-src="/assets/carga-01/carousel-01.png" data-caption="Slide 01 / 05 — The Port and Arrival" data-alt="TRAVESSIA carousel slide 01: The Port">
     <img src="/assets/carga-01/carousel-01.png" alt="TRAVESSIA carousel slide 01: The Port" width="1080" height="1350" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="1">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 2 of 5" data-col-id="travessia-carousel" data-slide-idx="1" data-src="/assets/carga-01/carousel-02.png" data-caption="Slide 02 / 05 — The Container TRV-01-A" data-alt="TRAVESSIA carousel slide 02: The Container">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 2 of 5" data-col-id="travessia-carousel" data-slide-idx="1" data-type="image" data-src="/assets/carga-01/carousel-02.png" data-caption="Slide 02 / 05 — The Container TRV-01-A" data-alt="TRAVESSIA carousel slide 02: The Container">
     <img src="/assets/carga-01/carousel-02.png" alt="TRAVESSIA carousel slide 02: The Container" width="1080" height="1350" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="2">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 3 of 5" data-col-id="travessia-carousel" data-slide-idx="2" data-src="/assets/carga-01/carousel-03.png" data-caption="Slide 03 / 05 — Port Movement" data-alt="TRAVESSIA carousel slide 03: Port Movement">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 3 of 5" data-col-id="travessia-carousel" data-slide-idx="2" data-type="image" data-src="/assets/carga-01/carousel-03.png" data-caption="Slide 03 / 05 — Port Movement" data-alt="TRAVESSIA carousel slide 03: Port Movement">
     <img src="/assets/carga-01/carousel-03.png" alt="TRAVESSIA carousel slide 03: Port Movement" width="1080" height="1350" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="3">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 4 of 5" data-col-id="travessia-carousel" data-slide-idx="3" data-src="/assets/carga-01/carousel-04.png" data-caption="Slide 04 / 05 — The Road and Transit" data-alt="TRAVESSIA carousel slide 04: The Road">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 4 of 5" data-col-id="travessia-carousel" data-slide-idx="3" data-type="image" data-src="/assets/carga-01/carousel-04.png" data-caption="Slide 04 / 05 — The Road and Transit" data-alt="TRAVESSIA carousel slide 04: The Road">
     <img src="/assets/carga-01/carousel-04.png" alt="TRAVESSIA carousel slide 04: The Road" width="1080" height="1350" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="4">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 5 of 5" data-col-id="travessia-carousel" data-slide-idx="4" data-src="/assets/carga-01/carousel-05.png" data-caption="Slide 05 / 05 — Destination and Delivery" data-alt="TRAVESSIA carousel slide 05: Destination">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 5 of 5" data-col-id="travessia-carousel" data-slide-idx="4" data-type="image" data-src="/assets/carga-01/carousel-05.png" data-caption="Slide 05 / 05 — Destination and Delivery" data-alt="TRAVESSIA carousel slide 05: Destination">
     <img src="/assets/carga-01/carousel-05.png" alt="TRAVESSIA carousel slide 05: Destination" width="1080" height="1350" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -836,7 +871,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     <a href="/en/projects/travessia/" class="gcard-link">Explore case ↗</a>
   </div>
 </article>
-<article class="gallery-card rv" data-category="carousels" data-prod-id="design-system-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Visual Identity — Design System">
+<article class="gallery-card rv" data-category="carousels visual-design" data-prod-id="design-system-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Visual Identity — Design System">
   <div class="gcard-header">
     <div class="gcard-meta-row">
       <span class="gcard-cat">Carousel / Design System</span>
@@ -852,49 +887,49 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     <div class="gcard-viewport" aria-live="polite">
       <div class="gcard-track">
         <div class="gcard-slide active" data-slide-index="0">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 1 of 7" data-col-id="design-system-carousel" data-slide-idx="0" data-src="/assets/carousel-7/01.png" data-caption="Slide 01 / 07 — Identity Cover" data-alt="Visual Identity slide 01: Cover">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 1 of 7" data-col-id="design-system-carousel" data-slide-idx="0" data-type="image" data-src="/assets/carousel-7/01.png" data-caption="Slide 01 / 07 — Identity Cover" data-alt="Visual Identity slide 01: Cover">
     <img src="/assets/carousel-7/01.png" alt="Visual Identity slide 01: Cover" width="2160" height="2700" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="1">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 2 of 7" data-col-id="design-system-carousel" data-slide-idx="1" data-src="/assets/carousel-7/02.png" data-caption="Slide 02 / 07 — Core Principles" data-alt="Visual Identity slide 02: Principles">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 2 of 7" data-col-id="design-system-carousel" data-slide-idx="1" data-type="image" data-src="/assets/carousel-7/02.png" data-caption="Slide 02 / 07 — Core Principles" data-alt="Visual Identity slide 02: Principles">
     <img src="/assets/carousel-7/02.png" alt="Visual Identity slide 02: Principles" width="2160" height="2700" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="2">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 3 of 7" data-col-id="design-system-carousel" data-slide-idx="2" data-src="/assets/carousel-7/03.png" data-caption="Slide 03 / 07 — Typography &amp; Scale" data-alt="Visual Identity slide 03: Typography">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 3 of 7" data-col-id="design-system-carousel" data-slide-idx="2" data-type="image" data-src="/assets/carousel-7/03.png" data-caption="Slide 03 / 07 — Typography &amp; Scale" data-alt="Visual Identity slide 03: Typography">
     <img src="/assets/carousel-7/03.png" alt="Visual Identity slide 03: Typography" width="2160" height="2700" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="3">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 4 of 7" data-col-id="design-system-carousel" data-slide-idx="3" data-src="/assets/carousel-7/04.png" data-caption="Slide 04 / 07 — Same System, New Rhythm" data-alt="Visual Identity slide 04: Rhythm">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 4 of 7" data-col-id="design-system-carousel" data-slide-idx="3" data-type="image" data-src="/assets/carousel-7/04.png" data-caption="Slide 04 / 07 — Same System, New Rhythm" data-alt="Visual Identity slide 04: Rhythm">
     <img src="/assets/carousel-7/04.png" alt="Visual Identity slide 04: Rhythm" width="2160" height="2700" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="4">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 5 of 7" data-col-id="design-system-carousel" data-slide-idx="4" data-src="/assets/carousel-7/05.png" data-caption="Slide 05 / 07 — Palette &amp; Contrast" data-alt="Visual Identity slide 05: Palette">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 5 of 7" data-col-id="design-system-carousel" data-slide-idx="4" data-type="image" data-src="/assets/carousel-7/05.png" data-caption="Slide 05 / 07 — Palette &amp; Contrast" data-alt="Visual Identity slide 05: Palette">
     <img src="/assets/carousel-7/05.png" alt="Visual Identity slide 05: Palette" width="2160" height="2700" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="5">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 6 of 7" data-col-id="design-system-carousel" data-slide-idx="5" data-src="/assets/carousel-7/06.png" data-caption="Slide 06 / 07 — Graphic Elements" data-alt="Visual Identity slide 06: Elements">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 6 of 7" data-col-id="design-system-carousel" data-slide-idx="5" data-type="image" data-src="/assets/carousel-7/06.png" data-caption="Slide 06 / 07 — Graphic Elements" data-alt="Visual Identity slide 06: Elements">
     <img src="/assets/carousel-7/06.png" alt="Visual Identity slide 06: Elements" width="2160" height="2700" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="6">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 7 of 7" data-col-id="design-system-carousel" data-slide-idx="6" data-src="/assets/carousel-7/07.png" data-caption="Slide 07 / 07 — System Closing" data-alt="Visual Identity slide 07: Closing">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 7 of 7" data-col-id="design-system-carousel" data-slide-idx="6" data-type="image" data-src="/assets/carousel-7/07.png" data-caption="Slide 07 / 07 — System Closing" data-alt="Visual Identity slide 07: Closing">
     <img src="/assets/carousel-7/07.png" alt="Visual Identity slide 07: Closing" width="2160" height="2700" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -917,7 +952,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     
   </div>
 </article>
-<article class="gallery-card rv" data-category="carousels" data-prod-id="brand-details-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Small Details — Brand Identity">
+<article class="gallery-card rv" data-category="carousels visual-design" data-prod-id="brand-details-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Small Details — Brand Identity">
   <div class="gcard-header">
     <div class="gcard-meta-row">
       <span class="gcard-cat">Carousel / Brand Story</span>
@@ -933,21 +968,21 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     <div class="gcard-viewport" aria-live="polite">
       <div class="gcard-track">
         <div class="gcard-slide active" data-slide-index="0">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 1 of 3" data-col-id="brand-details-carousel" data-slide-idx="0" data-src="/assets/nova-identidade/01.png" data-caption="Slide 01 / 03 — Editorial Opening" data-alt="Small Details slide 01: Opening">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 1 of 3" data-col-id="brand-details-carousel" data-slide-idx="0" data-type="image" data-src="/assets/nova-identidade/01.png" data-caption="Slide 01 / 03 — Editorial Opening" data-alt="Small Details slide 01: Opening">
     <img src="/assets/nova-identidade/01.png" alt="Small Details slide 01: Opening" width="2160" height="2700" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="1">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 2 of 3" data-col-id="brand-details-carousel" data-slide-idx="1" data-src="/assets/nova-identidade/02.png" data-caption="Slide 02 / 03 — Composition Details" data-alt="Small Details slide 02: Details">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 2 of 3" data-col-id="brand-details-carousel" data-slide-idx="1" data-type="image" data-src="/assets/nova-identidade/02.png" data-caption="Slide 02 / 03 — Composition Details" data-alt="Small Details slide 02: Details">
     <img src="/assets/nova-identidade/02.png" alt="Small Details slide 02: Details" width="2160" height="2700" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="2">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 3 of 3" data-col-id="brand-details-carousel" data-slide-idx="2" data-src="/assets/nova-identidade/03.png" data-caption="Slide 03 / 03 — Brand Conclusion" data-alt="Small Details slide 03: Conclusion">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 3 of 3" data-col-id="brand-details-carousel" data-slide-idx="2" data-type="image" data-src="/assets/nova-identidade/03.png" data-caption="Slide 03 / 03 — Brand Conclusion" data-alt="Small Details slide 03: Conclusion">
     <img src="/assets/nova-identidade/03.png" alt="Small Details slide 03: Conclusion" width="2160" height="2700" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -970,7 +1005,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     
   </div>
 </article>
-<article class="gallery-card rv" data-category="posts" data-prod-id="post-reflow-multiratio" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Post in 4 Ratios — Responsive Reflow">
+<article class="gallery-card rv" data-category="posts-stories visual-design" data-prod-id="post-reflow-multiratio" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Post in 4 Ratios — Responsive Reflow">
   <div class="gcard-header">
     <div class="gcard-meta-row">
       <span class="gcard-cat">Posts &amp; Feed / Multi-Ratio</span>
@@ -986,28 +1021,28 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     <div class="gcard-viewport" aria-live="polite">
       <div class="gcard-track">
         <div class="gcard-slide active" data-slide-index="0">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 1 of 4" data-col-id="post-reflow-multiratio" data-slide-idx="0" data-src="/assets/post-reflow/reconf-16x9.png" data-caption="Ratio 16:9 — Landscape (YouTube / Web)" data-alt="Post reflow 16:9 landscape">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 1 of 4" data-col-id="post-reflow-multiratio" data-slide-idx="0" data-type="image" data-src="/assets/post-reflow/reconf-16x9.png" data-caption="Ratio 16:9 — Landscape (YouTube / Web)" data-alt="Post reflow 16:9 landscape">
     <img src="/assets/post-reflow/reconf-16x9.png" alt="Post reflow 16:9 landscape" width="3840" height="2160" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="1">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 2 of 4" data-col-id="post-reflow-multiratio" data-slide-idx="1" data-src="/assets/post-reflow/reconf-4x5.png" data-caption="Ratio 4:5 — Portrait (Instagram Feed)" data-alt="Post reflow 4:5 portrait">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 2 of 4" data-col-id="post-reflow-multiratio" data-slide-idx="1" data-type="image" data-src="/assets/post-reflow/reconf-4x5.png" data-caption="Ratio 4:5 — Portrait (Instagram Feed)" data-alt="Post reflow 4:5 portrait">
     <img src="/assets/post-reflow/reconf-4x5.png" alt="Post reflow 4:5 portrait" width="2160" height="2700" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="2">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 3 of 4" data-col-id="post-reflow-multiratio" data-slide-idx="2" data-src="/assets/post-reflow/reconf-1x1.png" data-caption="Ratio 1:1 — Square (Classic Feed)" data-alt="Post reflow 1:1 square">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 3 of 4" data-col-id="post-reflow-multiratio" data-slide-idx="2" data-type="image" data-src="/assets/post-reflow/reconf-1x1.png" data-caption="Ratio 1:1 — Square (Classic Feed)" data-alt="Post reflow 1:1 square">
     <img src="/assets/post-reflow/reconf-1x1.png" alt="Post reflow 1:1 square" width="2160" height="2160" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="3">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 4 of 4" data-col-id="post-reflow-multiratio" data-slide-idx="3" data-src="/assets/post-reflow/reconf-9x16.png" data-caption="Ratio 9:16 — Vertical (Stories &amp; Reels)" data-alt="Post reflow 9:16 vertical">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 4 of 4" data-col-id="post-reflow-multiratio" data-slide-idx="3" data-type="image" data-src="/assets/post-reflow/reconf-9x16.png" data-caption="Ratio 9:16 — Vertical (Stories &amp; Reels)" data-alt="Post reflow 9:16 vertical">
     <img src="/assets/post-reflow/reconf-9x16.png" alt="Post reflow 9:16 vertical" width="2160" height="3840" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -1030,7 +1065,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     
   </div>
 </article>
-<article class="gallery-card rv" data-category="motion" data-prod-id="state-machines-acts" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: State Machines — 7 Narrative Acts">
+<article class="gallery-card rv" data-category="motion education video" data-prod-id="state-machines-acts" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: State Machines — 7 Narrative Acts">
   <div class="gcard-header">
     <div class="gcard-meta-row">
       <span class="gcard-cat">Motion Graphics / Explainer Acts</span>
@@ -1046,49 +1081,49 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     <div class="gcard-viewport" aria-live="polite">
       <div class="gcard-track">
         <div class="gcard-slide active" data-slide-index="0">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 1 of 7" data-col-id="state-machines-acts" data-slide-idx="0" data-src="/assets/state-machines/act-01-sopa-booleanos.png" data-caption="Act 01 / 07 — Boolean Soup" data-alt="State Machines Act 01: Boolean Soup">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 1 of 7" data-col-id="state-machines-acts" data-slide-idx="0" data-type="image" data-src="/assets/state-machines/act-01-sopa-booleanos.png" data-caption="Act 01 / 07 — Boolean Soup" data-alt="State Machines Act 01: Boolean Soup">
     <img src="/assets/state-machines/act-01-sopa-booleanos.png" alt="State Machines Act 01: Boolean Soup" width="1080" height="1920" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="1">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 2 of 7" data-col-id="state-machines-acts" data-slide-idx="1" data-src="/assets/state-machines/act-02-estados-finitos.png" data-caption="Act 02 / 07 — Finite States" data-alt="State Machines Act 02: Finite States">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 2 of 7" data-col-id="state-machines-acts" data-slide-idx="1" data-type="image" data-src="/assets/state-machines/act-02-estados-finitos.png" data-caption="Act 02 / 07 — Finite States" data-alt="State Machines Act 02: Finite States">
     <img src="/assets/state-machines/act-02-estados-finitos.png" alt="State Machines Act 02: Finite States" width="1080" height="1920" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="2">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 3 of 7" data-col-id="state-machines-acts" data-slide-idx="2" data-src="/assets/state-machines/act-03-a-transicao.png" data-caption="Act 03 / 07 — The Causal Transition" data-alt="State Machines Act 03: The Transition">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 3 of 7" data-col-id="state-machines-acts" data-slide-idx="2" data-type="image" data-src="/assets/state-machines/act-03-a-transicao.png" data-caption="Act 03 / 07 — The Causal Transition" data-alt="State Machines Act 03: The Transition">
     <img src="/assets/state-machines/act-03-a-transicao.png" alt="State Machines Act 03: The Transition" width="1080" height="1920" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="3">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 4 of 7" data-col-id="state-machines-acts" data-slide-idx="3" data-src="/assets/state-machines/act-04-guardas-logicas.png" data-caption="Act 04 / 07 — Logical Guards" data-alt="State Machines Act 04: Logical Guards">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 4 of 7" data-col-id="state-machines-acts" data-slide-idx="3" data-type="image" data-src="/assets/state-machines/act-04-guardas-logicas.png" data-caption="Act 04 / 07 — Logical Guards" data-alt="State Machines Act 04: Logical Guards">
     <img src="/assets/state-machines/act-04-guardas-logicas.png" alt="State Machines Act 04: Logical Guards" width="1080" height="1920" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="4">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 5 of 7" data-col-id="state-machines-acts" data-slide-idx="4" data-src="/assets/state-machines/act-05-evento-invalido.png" data-caption="Act 05 / 07 — Illegal Event Deflected" data-alt="State Machines Act 05: Illegal Event">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 5 of 7" data-col-id="state-machines-acts" data-slide-idx="4" data-type="image" data-src="/assets/state-machines/act-05-evento-invalido.png" data-caption="Act 05 / 07 — Illegal Event Deflected" data-alt="State Machines Act 05: Illegal Event">
     <img src="/assets/state-machines/act-05-evento-invalido.png" alt="State Machines Act 05: Illegal Event" width="1080" height="1920" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="5">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 6 of 7" data-col-id="state-machines-acts" data-slide-idx="5" data-src="/assets/state-machines/act-06-ciclo-completo.png" data-caption="Act 06 / 07 — Full Cycle (Retry &amp; Success)" data-alt="State Machines Act 06: Full Cycle">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 6 of 7" data-col-id="state-machines-acts" data-slide-idx="5" data-type="image" data-src="/assets/state-machines/act-06-ciclo-completo.png" data-caption="Act 06 / 07 — Full Cycle (Retry &amp; Success)" data-alt="State Machines Act 06: Full Cycle">
     <img src="/assets/state-machines/act-06-ciclo-completo.png" alt="State Machines Act 06: Full Cycle" width="1080" height="1920" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="6">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 7 of 7" data-col-id="state-machines-acts" data-slide-idx="6" data-src="/assets/state-machines/act-07-sintese-fsm.png" data-caption="Act 07 / 07 — FSM Synthesis &amp; Convergence" data-alt="State Machines Act 07: Synthesis">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 7 of 7" data-col-id="state-machines-acts" data-slide-idx="6" data-type="image" data-src="/assets/state-machines/act-07-sintese-fsm.png" data-caption="Act 07 / 07 — FSM Synthesis &amp; Convergence" data-alt="State Machines Act 07: Synthesis">
     <img src="/assets/state-machines/act-07-sintese-fsm.png" alt="State Machines Act 07: Synthesis" width="1080" height="1920" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -1111,7 +1146,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     <a href="/en/projects/state-machines/" class="gcard-link">Explore case ↗</a>
   </div>
 </article>
-<article class="gallery-card rv" data-category="motion" data-prod-id="teaser-frames" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Cinematic Teaser — Keyframes">
+<article class="gallery-card rv" data-category="motion video" data-prod-id="teaser-frames" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Cinematic Teaser — Keyframes">
   <div class="gcard-header">
     <div class="gcard-meta-row">
       <span class="gcard-cat">Motion Graphics / 16:9 Teaser</span>
@@ -1127,14 +1162,14 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     <div class="gcard-viewport" aria-live="polite">
       <div class="gcard-track">
         <div class="gcard-slide active" data-slide-index="0">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 1 of 2" data-col-id="teaser-frames" data-slide-idx="0" data-src="/assets/teaser/teaser-121.jpg" data-caption="Frame 121 — Kinetic Typography in Motion" data-alt="Cinematic teaser frame 121">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 1 of 2" data-col-id="teaser-frames" data-slide-idx="0" data-type="image" data-src="/assets/teaser/teaser-121.jpg" data-caption="Frame 121 — Kinetic Typography in Motion" data-alt="Cinematic teaser frame 121">
     <img src="/assets/teaser/teaser-121.jpg" alt="Cinematic teaser frame 121" width="1400" height="788" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
     </span>
   </button>
 </div><div class="gcard-slide" data-slide-index="1">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 2 of 2" data-col-id="teaser-frames" data-slide-idx="1" data-src="/assets/teaser/contact-sheet.png" data-caption="Contact Sheet — Complete Timeline Sequence" data-alt="Cinematic teaser contact sheet">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 2 of 2" data-col-id="teaser-frames" data-slide-idx="1" data-type="image" data-src="/assets/teaser/contact-sheet.png" data-caption="Contact Sheet — Complete Timeline Sequence" data-alt="Cinematic teaser contact sheet">
     <img src="/assets/teaser/contact-sheet.png" alt="Cinematic teaser contact sheet" width="2600" height="1460" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -1157,7 +1192,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     
   </div>
 </article>
-<article class="gallery-card rv" data-category="posts" data-prod-id="story-safe-zones" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Vertical Story — Safe Zones">
+<article class="gallery-card rv" data-category="posts-stories visual-design" data-prod-id="story-safe-zones" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Vertical Story — Safe Zones">
   <div class="gcard-header">
     <div class="gcard-meta-row">
       <span class="gcard-cat">Posts &amp; Stories / 9:16</span>
@@ -1173,7 +1208,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     <div class="gcard-viewport" aria-live="polite">
       <div class="gcard-track">
         <div class="gcard-slide active" data-slide-index="0">
-  <button type="button" class="slide-zoom-btn" aria-label="Enlarge image 1 of 1" data-col-id="story-safe-zones" data-slide-idx="0" data-src="/assets/story-01.jpg" data-caption="Static Story 9:16 — Calibrated Safe Zones" data-alt="Vertical story 9:16">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 1 of 1" data-col-id="story-safe-zones" data-slide-idx="0" data-type="image" data-src="/assets/story-01.jpg" data-caption="Static Story 9:16 — Calibrated Safe Zones" data-alt="Vertical story 9:16">
     <img src="/assets/story-01.jpg" alt="Vertical story 9:16" width="700" height="1244" loading="lazy" class="slide-img">
     <span class="zoom-indicator" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -1188,6 +1223,159 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
 
   <div class="gcard-footer">
     <p class="gcard-desc">Vertical 2160×3840 artwork calibrated for Instagram and WhatsApp UI safe zones.</p>
+    
+  </div>
+</article>
+<article class="gallery-card rv" data-category="video motion" data-prod-id="herbario-institutional-video" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Herbário de Névoa — Institutional Video">
+  <div class="gcard-header">
+    <div class="gcard-meta-row">
+      <span class="gcard-cat">Video Production / Motion Design</span>
+      <span class="gcard-format-pill">16:9 · 30s MP4</span>
+    </div>
+    <div class="gcard-title-row">
+      <h3 class="gcard-title">Herbário de Névoa — Institutional Video</h3>
+      <span class="gcard-counter" aria-live="polite">1 / 2</span>
+    </div>
+  </div>
+
+  <div class="gcard-viewport-wrap ratio-16-9">
+    <div class="gcard-viewport" aria-live="polite">
+      <div class="gcard-track">
+        <div class="gcard-slide active" data-slide-index="0">
+  <div class="slide-video-wrap">
+    <video class="slide-video" controls preload="none" playsinline poster="/videos/herbario/poster-institutional.jpg" width="1920" height="1080" aria-label="Institutional video 16:9 Herbário de Névoa">
+      <source src="/videos/herbario/herbario-institutional-30s.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="slide-zoom-btn slide-zoom-video-btn" aria-label="Enlarge media 1 of 2" data-col-id="herbario-institutional-video" data-slide-idx="0" data-type="video" data-src="/videos/herbario/herbario-institutional-30s.mp4" data-poster="/videos/herbario/poster-institutional.jpg" data-caption="Institutional Video 16:9 (30s) — Herbário de Névoa" data-alt="Institutional video 16:9 Herbário de Névoa">
+      <span class="zoom-indicator" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+      </span>
+    </button>
+  </div>
+</div><div class="gcard-slide" data-slide-index="1">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 2 of 2" data-col-id="herbario-institutional-video" data-slide-idx="1" data-type="image" data-src="/assets/herbario/m25-20261128-07-b-mp4-contact-sheet.png" data-caption="Contact Sheet &amp; QA — Institutional Video" data-alt="QA contact sheet for Herbário de Névoa institutional video">
+    <img src="/assets/herbario/m25-20261128-07-b-mp4-contact-sheet.png" alt="QA contact sheet for Herbário de Névoa institutional video" width="1920" height="1080" loading="lazy" class="slide-img">
+    <span class="zoom-indicator" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+    </span>
+  </button>
+</div>
+      </div>
+      <button type="button" class="gcard-nav prev" aria-label="Previous image" disabled>
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<button type="button" class="gcard-nav next" aria-label="Next image">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</button>
+      <div class="gcard-dots" role="tablist" aria-label="Slide indicators"><button type="button" class="gcard-dot active" role="tab" aria-selected="true" aria-label="Slide 1 of 2" data-slide-idx="0"></button><button type="button" class="gcard-dot" role="tab" aria-selected="false" aria-label="Slide 2 of 2" data-slide-idx="1"></button></div>
+    </div>
+  </div>
+
+  <div class="gcard-footer">
+    <p class="gcard-desc">30s institutional film generated by Motion Studio with typographic composition, pacing, and QA contact sheet.</p>
+    
+  </div>
+</article>
+<article class="gallery-card rv" data-category="video motion posts-stories" data-prod-id="herbario-vertical-video" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Herbário de Névoa — Vertical Video">
+  <div class="gcard-header">
+    <div class="gcard-meta-row">
+      <span class="gcard-cat">Video / Motion / Posts &amp; Stories</span>
+      <span class="gcard-format-pill">9:16 · 15s MP4</span>
+    </div>
+    <div class="gcard-title-row">
+      <h3 class="gcard-title">Herbário de Névoa — Vertical Video</h3>
+      <span class="gcard-counter" aria-live="polite">1 / 2</span>
+    </div>
+  </div>
+
+  <div class="gcard-viewport-wrap ratio-9-16">
+    <div class="gcard-viewport" aria-live="polite">
+      <div class="gcard-track">
+        <div class="gcard-slide active" data-slide-index="0">
+  <div class="slide-video-wrap">
+    <video class="slide-video" controls preload="none" playsinline poster="/videos/herbario/poster-vertical.jpg" width="1080" height="1920" aria-label="Vertical video 9:16 Herbário de Névoa">
+      <source src="/videos/herbario/herbario-vertical-15s.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="slide-zoom-btn slide-zoom-video-btn" aria-label="Enlarge media 1 of 2" data-col-id="herbario-vertical-video" data-slide-idx="0" data-type="video" data-src="/videos/herbario/herbario-vertical-15s.mp4" data-poster="/videos/herbario/poster-vertical.jpg" data-caption="Vertical Video 9:16 (15s) — Herbário de Névoa" data-alt="Vertical video 9:16 Herbário de Névoa">
+      <span class="zoom-indicator" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+      </span>
+    </button>
+  </div>
+</div><div class="gcard-slide" data-slide-index="1">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 2 of 2" data-col-id="herbario-vertical-video" data-slide-idx="1" data-type="image" data-src="/assets/herbario/m25-20261128-07-a-mp4-contact-sheet.png" data-caption="Contact Sheet &amp; QA — Vertical Video" data-alt="QA contact sheet for Herbário de Névoa vertical video">
+    <img src="/assets/herbario/m25-20261128-07-a-mp4-contact-sheet.png" alt="QA contact sheet for Herbário de Névoa vertical video" width="1920" height="1080" loading="lazy" class="slide-img">
+    <span class="zoom-indicator" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+    </span>
+  </button>
+</div>
+      </div>
+      <button type="button" class="gcard-nav prev" aria-label="Previous image" disabled>
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<button type="button" class="gcard-nav next" aria-label="Next image">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</button>
+      <div class="gcard-dots" role="tablist" aria-label="Slide indicators"><button type="button" class="gcard-dot active" role="tab" aria-selected="true" aria-label="Slide 1 of 2" data-slide-idx="0"></button><button type="button" class="gcard-dot" role="tab" aria-selected="false" aria-label="Slide 2 of 2" data-slide-idx="1"></button></div>
+    </div>
+  </div>
+
+  <div class="gcard-footer">
+    <p class="gcard-desc">15s vertical piece (9:16) with Reels/Shorts safe zones and QA-verified contact sheet.</p>
+    
+  </div>
+</article>
+<article class="gallery-card rv" data-category="web visual-design carousels" data-prod-id="herbario-web-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Herbário de Névoa — Web &amp; Carousel">
+  <div class="gcard-header">
+    <div class="gcard-meta-row">
+      <span class="gcard-cat">Web &amp; Interfaces / Visual Design / Carousels</span>
+      <span class="gcard-format-pill">WEB + CAROUSEL</span>
+    </div>
+    <div class="gcard-title-row">
+      <h3 class="gcard-title">Herbário de Névoa — Web &amp; Carousel</h3>
+      <span class="gcard-counter" aria-live="polite">1 / 3</span>
+    </div>
+  </div>
+
+  <div class="gcard-viewport-wrap ratio-16-9">
+    <div class="gcard-viewport" aria-live="polite">
+      <div class="gcard-track">
+        <div class="gcard-slide active" data-slide-index="0">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 1 of 3" data-col-id="herbario-web-carousel" data-slide-idx="0" data-type="image" data-src="/assets/herbario/website-desktop.png" data-caption="Responsive Landing Page — Desktop" data-alt="Herbário de Névoa desktop landing page">
+    <img src="/assets/herbario/website-desktop.png" alt="Herbário de Névoa desktop landing page" width="1440" height="900" loading="lazy" class="slide-img">
+    <span class="zoom-indicator" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+    </span>
+  </button>
+</div><div class="gcard-slide" data-slide-index="1">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 2 of 3" data-col-id="herbario-web-carousel" data-slide-idx="1" data-type="image" data-src="/assets/herbario/website-mobile.png" data-caption="Responsive Landing Page — Mobile" data-alt="Herbário de Névoa mobile landing page">
+    <img src="/assets/herbario/website-mobile.png" alt="Herbário de Névoa mobile landing page" width="390" height="844" loading="lazy" class="slide-img">
+    <span class="zoom-indicator" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+    </span>
+  </button>
+</div><div class="gcard-slide" data-slide-index="2">
+  <button type="button" class="slide-zoom-btn" aria-label="Enlarge media 3 of 3" data-col-id="herbario-web-carousel" data-slide-idx="2" data-type="image" data-src="/assets/herbario/carousel-slide1.png" data-caption="Carousel — Opening Slide" data-alt="Herbário de Névoa carousel slide">
+    <img src="/assets/herbario/carousel-slide1.png" alt="Herbário de Névoa carousel slide" width="1080" height="1350" loading="lazy" class="slide-img">
+    <span class="zoom-indicator" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+    </span>
+  </button>
+</div>
+      </div>
+      <button type="button" class="gcard-nav prev" aria-label="Previous image" disabled>
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<button type="button" class="gcard-nav next" aria-label="Next image">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</button>
+      <div class="gcard-dots" role="tablist" aria-label="Slide indicators"><button type="button" class="gcard-dot active" role="tab" aria-selected="true" aria-label="Slide 1 of 3" data-slide-idx="0"></button><button type="button" class="gcard-dot" role="tab" aria-selected="false" aria-label="Slide 2 of 3" data-slide-idx="1"></button><button type="button" class="gcard-dot" role="tab" aria-selected="false" aria-label="Slide 3 of 3" data-slide-idx="2"></button></div>
+    </div>
+  </div>
+
+  <div class="gcard-footer">
+    <p class="gcard-desc">Responsive landing page (desktop and mobile) and carousel slide produced in the same campaign.</p>
     
   </div>
 </article>
@@ -1560,6 +1748,142 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
   <p class="note"><span lang="en">All integrated skills and libraries respect their upstream licenses (MIT, Apache-2.0, LGPL). MOTION Studio is 100% open source under Apache-2.0.</span></p>
 </section>
 
+<section id="faq">
+  <div class="sec-head rv">
+    <span class="sec-num">07 / <span lang="en">FAQ</span></span>
+    <h2><span lang="en">Frequently <em>asked</em></span></h2>
+    <p class="sub"><span lang="en">Direct answers based on the official documentation and current state of Motion Studio.</span></p>
+  </div>
+
+  <div class="faq-list rv">
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">1. What is Motion Studio?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">Motion Studio is an open-source (Apache-2.0) code-driven, AI-operated multiformat creative studio. It installs local rendering tools (Chromium, FFmpeg, Python) and specialized Skills in your project to plan, produce, and review videos, animations, responsive websites, carousels, stories, and 3D experiences.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">2. Is Motion Studio free?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">Yes. Motion Studio is free open-source software under the Apache-2.0 license. You install and run the engine locally with no framework subscription fees.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">3. Do I need to know how to code?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">No. You describe what you want to create in natural language to your AI agent (such as Claude Code or Codex CLI), and the agent uses Motion Studio's Skills and local CLI to generate code, render media, and run quality checks.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">4. How do I install it?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">Open your terminal in your project folder and run <code>npx @technomanceer/motion-studio init</code>. The installer creates <code>package.json</code> if needed, installs Motion Studio packages, and configures public Skills. Then you can run <code>npx motion doctor</code> to verify local requirements.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">5. How do I create my first video?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">After running <code>init</code>, open the project folder in your AI agent and ask in natural language (e.g., "Create a 15-second vertical video to promote my store..."). The agent triggers the <code>studio-director</code> Skill, prepares the composition, and renders the final MP4 via the local CLI.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">6. Which AI agents can I use?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">The installer configures Skills for Claude Code, Codex CLI, Gemini, OpenCode, and Copilot. In the current beta, the full Skills + local Motion MCP flow was verified on Codex CLI 0.172.0; Claude Code, Google Antigravity, and OpenCode have documented stdio MCP tests in the compatibility matrix.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">7. Do I need to pay for an AI tool?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">Motion Studio does not require or sell any AI API. However, the AI agent you choose (Claude Code, Codex, etc.) is a separate service and may have its own plans, limits, or terms of use.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">8. Which operating systems are supported?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">Linux (Ubuntu/Debian) and macOS are natively supported. On Windows, you must use WSL 2 with Ubuntu — native Windows execution is not certified.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">9. What are the installation requirements?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">You need Node.js 20 or higher, Python 3, FFmpeg, and Chromium (managed via Playwright). You can check everything automatically with <code>npx motion doctor</code>.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">10. What types of content can I create?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">Institutional videos (16:9), vertical videos / Reels / Shorts (9:16), motion design, responsive landing pages and websites, social media carousels, static posts and stories, educational diagrams, and interactive 3D scenes.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">11. What formats can I export?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">MP4 videos (H.264/AAC), PNG frame sequences (including transparent backgrounds), static PNG/JPG images in multiple aspect ratios (16:9, 4:5, 1:1, 9:16), ASS/SRT/JSON captions, static web pages, and validated ZIP64 delivery packages via <code>motion export</code>.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">12. Can I use my creations commercially?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">Motion Studio's code is licensed under Apache-2.0. However, third-party assets (fonts, icons, illustrations, or models) used in your productions may have specific licenses (such as MIT or CC-BY) requiring attribution or carrying their own terms. The <code>motion assets</code> command helps audit licenses and generate credits.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">13. Do I need to install Doop?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">No. The Doop integration is completely optional and is not required to create videos, websites, or visual pieces in Motion Studio.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">14. What is Motion MCP?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">It is the local <code>stdio</code> MCP (Model Context Protocol) server included in Motion Studio (<code>motion mcp</code>). It allows compatible agents to invoke rendering and QA tools directly with background job support, though the CLI workflow works without configuring MCP.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">15. Are my creations stored locally?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">Yes. Projects, compositions, and rendered files are saved locally in your project folders (such as <code>motion/projects/</code> and <code>motion/out/</code>). Keep in mind that prompts sent to your AI agent follow that agent provider's privacy policies.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">16. Do I need a dedicated GPU?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">Not for standard HTML/CSS, 2D motion, carousels, and video editing workflows, which run on CPU with Chromium and FFmpeg. A GPU is only helpful for heavier 3D rendering (Three.js/WebGL or Blender).</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">17. Can I create my own Skills?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">Yes. The repository documents how to add and structure new Skills (<code>docs/ADDING_SKILLS.md</code>), following the open Skills standard compatible with major agents.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="en">18. How can I contribute to the project?</span></summary>
+      <div class="faq-a">
+        <p><span lang="en">You can open issues, suggest improvements, submit pull requests, or share new Skills directly on the official GitHub repository: <a href="https://github.com/mateusarcedev/motion-studio" rel="noopener" target="_blank">mateusarcedev/motion-studio</a>.</span></p>
+      </div>
+    </details>
+  </div>
+</section>
+
 <section id="contact" class="cta">
   <div class="box rv">
     <h2>
@@ -1882,8 +2206,19 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
       }
     });
 
-    // 2. CATEGORY FILTERS
+    // 2. CATEGORY FILTERS (with automatic counts & multi-category token matching)
     filterBtns.forEach(function(btn){
+      var f = btn.getAttribute("data-filter");
+      var countEl = btn.querySelector(".gfilter-count");
+      if (countEl) {
+        var count = cards.filter(function(card){
+          if (f === "all") return true;
+          var cats = (card.getAttribute("data-category") || "").trim().split(/\s+/);
+          return cats.indexOf(f) !== -1;
+        }).length;
+        countEl.textContent = " (" + count + ")";
+      }
+
       btn.addEventListener("click", function(){
         var filter = btn.getAttribute("data-filter");
         filterBtns.forEach(function(b){
@@ -1893,7 +2228,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
         });
 
         cards.forEach(function(card){
-          var cats = card.getAttribute("data-category") || "";
+          var cats = (card.getAttribute("data-category") || "").trim().split(/\s+/);
           var match = (filter === "all") || (cats.indexOf(filter) !== -1);
           card.classList.toggle("is-hidden", !match);
         });
@@ -1909,7 +2244,9 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
 
       activeModalSlides = zoomBtns.map(function(b){
         return {
+          type: b.getAttribute("data-type") || "image",
           src: b.getAttribute("data-src") || "",
+          poster: b.getAttribute("data-poster") || "",
           caption: b.getAttribute("data-caption") || "",
           alt: b.getAttribute("data-alt") || "",
           title: title

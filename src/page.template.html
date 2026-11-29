@@ -34,7 +34,7 @@
   --pink:#a02f69; --pink-dim:rgba(160,47,105,.10);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
 body{background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;font-weight:450;line-height:1.65;letter-spacing:.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh;overflow-x:hidden;transition:background .25s ease,color .25s ease}
 ::selection{background:var(--mint);color:var(--bg)}
 img,video{display:block;max-width:100%}
@@ -422,6 +422,26 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
   .brand .dim,.brand .sep{display:none}
     .topbar .btn{display:none}
 }
+/* Gallery count & video slides */
+.gfilter-count{opacity:.65;font-size:.85em;margin-left:2px}
+.slide-video-wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#06080c}
+.slide-video{width:100%;height:100%;max-height:100%;object-fit:contain;display:block}
+.slide-zoom-video-btn{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:8px;background:rgba(14,14,14,.72);border:1px solid var(--line);color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;transition:background .2s ease,border-color .2s ease}
+.slide-zoom-video-btn:hover,.slide-zoom-video-btn:focus-visible{background:var(--surface-2);border-color:var(--mint);color:var(--mint)}
+
+/* FAQ Accordion */
+.faq-list{display:flex;flex-direction:column;gap:10px;max-width:860px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .2s ease,background .2s ease}
+.faq-item[open]{border-color:var(--mint-edge);background:var(--bg-soft)}
+.faq-q{list-style:none;cursor:pointer;padding:18px 22px;font-family:var(--sans);font-size:16px;font-weight:600;color:var(--fg);display:flex;align-items:center;justify-content:space-between;gap:16px;user-select:none}
+.faq-q::-webkit-details-marker{display:none}
+.faq-q::after{content:"+";font-family:var(--mono);font-size:18px;font-weight:400;color:var(--mint);flex-shrink:0;transition:transform .2s ease}
+.faq-item[open] .faq-q::after{content:"−"}
+.faq-q:focus-visible{outline:2px solid var(--mint);outline-offset:-2px;border-radius:var(--radius)}
+.faq-a{padding:0 22px 18px;color:var(--fg-dim);font-size:14px;line-height:1.7}
+.faq-a code{font-family:var(--mono);font-size:13px;padding:2px 6px;border-radius:4px;background:var(--surface-2);color:var(--fg)}
+.faq-a a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.faq-item,.faq-q::after,.slide-zoom-video-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -470,19 +490,22 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
 <section class="hero">
   <div class="hero-grid">
     <div>
-      <span class="tag"><span class="brand-dot"></span>open source · agent-powered framework</span>
+      <span class="tag"><span class="brand-dot"></span><span lang="pt-BR">Open source. Execução local. Liberdade para criar.</span><span lang="en">Open source. Local execution. Creative freedom.</span></span>
       <h1>
-        <span lang="pt-BR" class="ln" style="--l:0"><i>Código aberto que</i></span><span lang="pt-BR" class="ln" style="--l:1"><i>vira <em>cinema.</em></i></span>
-        <span lang="en" class="ln" style="--l:0"><i>Open-source code</i></span><span lang="en" class="ln" style="--l:1"><i>that becomes <em>cinema.</em></i></span>
+        <span lang="pt-BR" class="ln" style="--l:0"><i>Transforme suas ideias</i></span><span lang="pt-BR" class="ln" style="--l:1"><i>em <em>movimento.</em></i></span>
+        <span lang="en" class="ln" style="--l:0"><i>From imagination</i></span><span lang="en" class="ln" style="--l:1"><i>to <em>motion.</em></i></span>
       </h1>
       <p class="lead">
-        <span lang="pt-BR">Um <strong>framework criativo open-source</strong> e ecossistema de skills para agentes de IA. Construa websites cinematográficos, experiências 3D interativas, motion graphics, vídeos e carrosséis a partir de código reproduzível, auditável e determinístico. Instale localmente, execute com seu agente favorito e contribua de volta.</span>
-        <span lang="en">An <strong>open-source creative development framework</strong> and agent skills ecosystem. Build cinematic websites, 3D experiences, motion graphics, videos, and social content from code. Install locally, run with your preferred agent, and contribute back.</span>
+        <span lang="pt-BR">Crie vídeos, animações, experiências 3D, websites e conteúdos visuais com seu agente de inteligência artificial. Descreva sua ideia e transforme-a em uma produção criativa.</span>
+        <span lang="en">Create videos, animations, 3D experiences, websites and visual content with your favorite AI agent. Describe your idea and bring it to life.</span>
       </p>
       <div class="actions">
-        <a href="{{GH}}" class="btn primary" rel="noopener"><span lang="pt-BR">ver no github ↗</span><span lang="en">view on github ↗</span></a>
-        <a href="#quickstart" class="btn"><span lang="pt-BR">instalar</span><span lang="en">install</span></a>
-        <a href="#credits" class="btn"><span lang="pt-BR">explorar skills</span><span lang="en">explore skills</span></a>
+        <a href="#quickstart" class="btn primary"><span lang="pt-BR">Começar a criar</span><span lang="en">Start creating</span></a>
+        <a href="#work" class="btn"><span lang="pt-BR">Explorar galeria</span><span lang="en">Explore gallery</span></a>
+        <a href="{{GH}}" class="btn" rel="noopener" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="hero-cmd" style="margin-top: 16px;">
+        <code class="hero-cmd-code" style="font-family: var(--mono); font-size: 13px; padding: 8px 14px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--fg); display: inline-block; max-width: 100%; overflow-wrap: anywhere;">npx @technomanceer/motion-studio init</code>
       </div>
     </div>
     <div class="console nle rv" id="nle" role="group" aria-label="@@Editor de vídeo MOTION::MOTION video editor@@">
@@ -726,19 +749,31 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
   <!-- Filters Bar -->
   <div class="gallery-filters rv" role="tablist" aria-label="@@Filtrar produções por categoria::Filter productions by category@@">
     <button type="button" class="gfilter-btn active" data-filter="all" role="tab" aria-selected="true">
-      <span lang="pt-BR">Todos</span><span lang="en">All</span>
-    </button>
-    <button type="button" class="gfilter-btn" data-filter="carousels" role="tab" aria-selected="false">
-      <span lang="pt-BR">Carrosséis</span><span lang="en">Carousels</span>
-    </button>
-    <button type="button" class="gfilter-btn" data-filter="3d-web" role="tab" aria-selected="false">
-      <span>3D &amp; Web</span>
+      <span lang="pt-BR">Todos</span><span lang="en">All</span><span class="gfilter-count" aria-hidden="true"></span>
     </button>
     <button type="button" class="gfilter-btn" data-filter="motion" role="tab" aria-selected="false">
-      <span>Motion</span>
+      <span>Motion Design</span><span class="gfilter-count" aria-hidden="true"></span>
     </button>
-    <button type="button" class="gfilter-btn" data-filter="posts" role="tab" aria-selected="false">
-      <span lang="pt-BR">Posts &amp; Stories</span><span lang="en">Posts &amp; Stories</span>
+    <button type="button" class="gfilter-btn" data-filter="video" role="tab" aria-selected="false">
+      <span lang="pt-BR">Produção de Vídeo</span><span lang="en">Video Production</span><span class="gfilter-count" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="gfilter-btn" data-filter="web" role="tab" aria-selected="false">
+      <span lang="pt-BR">Web &amp; Interfaces</span><span lang="en">Web &amp; Interfaces</span><span class="gfilter-count" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="gfilter-btn" data-filter="3d" role="tab" aria-selected="false">
+      <span lang="pt-BR">Experiências 3D</span><span lang="en">3D Experiences</span><span class="gfilter-count" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="gfilter-btn" data-filter="carousels" role="tab" aria-selected="false">
+      <span lang="pt-BR">Carrosséis</span><span lang="en">Carousels</span><span class="gfilter-count" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="gfilter-btn" data-filter="posts-stories" role="tab" aria-selected="false">
+      <span>Posts &amp; Stories</span><span class="gfilter-count" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="gfilter-btn" data-filter="visual-design" role="tab" aria-selected="false">
+      <span lang="pt-BR">Design Visual</span><span lang="en">Visual Design</span><span class="gfilter-count" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="gfilter-btn" data-filter="education" role="tab" aria-selected="false">
+      <span lang="pt-BR">Educação &amp; Diagramas</span><span lang="en">Education &amp; Diagrams</span><span class="gfilter-count" aria-hidden="true"></span>
     </button>
   </div>
 
@@ -812,6 +847,142 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
 {{CREDITS}}
   </div>
   <p class="note"><span lang="pt-BR">Todas as skills e bibliotecas integradas respeitam suas licenças de origem (MIT, Apache-2.0, LGPL). O MOTION Studio é 100% código aberto sob a licença Apache-2.0.</span><span lang="en">All integrated skills and libraries respect their upstream licenses (MIT, Apache-2.0, LGPL). MOTION Studio is 100% open source under Apache-2.0.</span></p>
+</section>
+
+<section id="faq">
+  <div class="sec-head rv">
+    <span class="sec-num">07 / <span lang="pt-BR">DÚVIDAS FREQUENTES</span><span lang="en">FAQ</span></span>
+    <h2><span lang="pt-BR">Perguntas <em>frequentes</em></span><span lang="en">Frequently <em>asked</em></span></h2>
+    <p class="sub"><span lang="pt-BR">Respostas diretas baseadas na documentação oficial e no estado atual do Motion Studio.</span><span lang="en">Direct answers based on the official documentation and current state of Motion Studio.</span></p>
+  </div>
+
+  <div class="faq-list rv">
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">1. O que é o Motion Studio?</span><span lang="en">1. What is Motion Studio?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">O Motion Studio é um estúdio criativo multiformato open source (Apache-2.0) dirigido por código e operado por agentes de IA. Ele instala no seu projeto ferramentas locais de renderização (Chromium, FFmpeg, Python) e Skills especializadas para planejar, produzir e revisar vídeos, animações, sites responsivos, carrosséis, stories e experiências 3D.</span><span lang="en">Motion Studio is an open-source (Apache-2.0) code-driven, AI-operated multiformat creative studio. It installs local rendering tools (Chromium, FFmpeg, Python) and specialized Skills in your project to plan, produce, and review videos, animations, responsive websites, carousels, stories, and 3D experiences.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">2. O Motion Studio é gratuito?</span><span lang="en">2. Is Motion Studio free?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">Sim. O Motion Studio é um projeto open source gratuito sob licença Apache-2.0. Você instala e executa o motor localmente sem custos de assinatura do framework.</span><span lang="en">Yes. Motion Studio is free open-source software under the Apache-2.0 license. You install and run the engine locally with no framework subscription fees.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">3. Preciso saber programar?</span><span lang="en">3. Do I need to know how to code?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">Não. Você descreve o que deseja criar em linguagem natural para o seu agente de IA (como Claude Code ou Codex CLI), e o agente utiliza as Skills e a CLI local do Motion Studio para gerar o código, renderizar as mídias e executar a verificação de qualidade.</span><span lang="en">No. You describe what you want to create in natural language to your AI agent (such as Claude Code or Codex CLI), and the agent uses Motion Studio's Skills and local CLI to generate code, render media, and run quality checks.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">4. Como instalar?</span><span lang="en">4. How do I install it?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">Abra o terminal na pasta do seu projeto e execute <code>npx @technomanceer/motion-studio init</code>. O instalador cria o <code>package.json</code> se necessário, instala os pacotes do Motion Studio e configura as Skills públicas. Depois, você pode rodar <code>npx motion doctor</code> para verificar os requisitos locais.</span><span lang="en">Open your terminal in your project folder and run <code>npx @technomanceer/motion-studio init</code>. The installer creates <code>package.json</code> if needed, installs Motion Studio packages, and configures public Skills. Then you can run <code>npx motion doctor</code> to verify local requirements.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">5. Como criar meu primeiro vídeo?</span><span lang="en">5. How do I create my first video?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">Após rodar <code>init</code>, abra a pasta do projeto no seu agente de IA e peça em linguagem natural (por exemplo: "Crie um vídeo vertical de 15 segundos para divulgar minha loja..."). O agente aciona a Skill <code>studio-director</code>, prepara a composição e renderiza o MP4 final via CLI local.</span><span lang="en">After running <code>init</code>, open the project folder in your AI agent and ask in natural language (e.g., "Create a 15-second vertical video to promote my store..."). The agent triggers the <code>studio-director</code> Skill, prepares the composition, and renders the final MP4 via the local CLI.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">6. Quais agentes de inteligência artificial posso utilizar?</span><span lang="en">6. Which AI agents can I use?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">O instalador configura Skills para Claude Code, Codex CLI, Gemini, OpenCode e Copilot. Na versão beta atual, o fluxo completo via Skills + Motion MCP local foi verificado no Codex CLI 0.172.0; Claude Code, Google Antigravity e OpenCode possuem testes de MCP stdio documentados na matriz de compatibilidade.</span><span lang="en">The installer configures Skills for Claude Code, Codex CLI, Gemini, OpenCode, and Copilot. In the current beta, the full Skills + local Motion MCP flow was verified on Codex CLI 0.172.0; Claude Code, Google Antigravity, and OpenCode have documented stdio MCP tests in the compatibility matrix.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">7. Preciso pagar por uma ferramenta de IA?</span><span lang="en">7. Do I need to pay for an AI tool?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">O Motion Studio não exige nem vende nenhuma API de IA. Porém, o agente de IA que você escolher (Claude Code, Codex, etc.) é um serviço separado e pode ter seus próprios planos, limites ou termos de uso.</span><span lang="en">Motion Studio does not require or sell any AI API. However, the AI agent you choose (Claude Code, Codex, etc.) is a separate service and may have its own plans, limits, or terms of use.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">8. Quais sistemas operacionais são suportados?</span><span lang="en">8. Which operating systems are supported?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">Linux (Ubuntu/Debian) e macOS são suportados nativamente. No Windows, é necessário utilizar o WSL 2 com Ubuntu — a execução nativa no Windows não está homologada.</span><span lang="en">Linux (Ubuntu/Debian) and macOS are natively supported. On Windows, you must use WSL 2 with Ubuntu — native Windows execution is not certified.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">9. Quais são os requisitos de instalação?</span><span lang="en">9. What are the installation requirements?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">É necessário ter Node.js 20 ou superior, Python 3, FFmpeg e Chromium (gerenciado via Playwright). Você pode conferir tudo automaticamente com <code>npx motion doctor</code>.</span><span lang="en">You need Node.js 20 or higher, Python 3, FFmpeg, and Chromium (managed via Playwright). You can check everything automatically with <code>npx motion doctor</code>.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">10. Quais tipos de conteúdo posso criar?</span><span lang="en">10. What types of content can I create?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">Vídeos institucionais (16:9), vídeos verticais / Reels / Shorts (9:16), motion design, landing pages e sites responsivos, carrosséis para redes sociais, posts e stories estáticos, diagramas educativos e cenas 3D interativas.</span><span lang="en">Institutional videos (16:9), vertical videos / Reels / Shorts (9:16), motion design, responsive landing pages and websites, social media carousels, static posts and stories, educational diagrams, and interactive 3D scenes.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">11. Quais formatos posso exportar?</span><span lang="en">11. What formats can I export?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">Vídeos em MP4 (H.264/AAC), sequências de frames PNG (inclusive com fundo transparente), imagens estáticas PNG/JPG em múltiplas proporções (16:9, 4:5, 1:1, 9:16), legendas ASS/SRT/JSON, páginas web estáticas e pacotes de entrega ZIP64 validados via <code>motion export</code>.</span><span lang="en">MP4 videos (H.264/AAC), PNG frame sequences (including transparent backgrounds), static PNG/JPG images in multiple aspect ratios (16:9, 4:5, 1:1, 9:16), ASS/SRT/JSON captions, static web pages, and validated ZIP64 delivery packages via <code>motion export</code>.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">12. Posso utilizar as criações comercialmente?</span><span lang="en">12. Can I use my creations commercially?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">O código do Motion Studio é licenciado sob Apache-2.0. No entanto, assets de terceiros (fontes, ícones, ilustrações ou modelos) utilizados nas suas produções podem ter licenças específicas (como MIT ou CC-BY) que exigem atribuição ou têm restrições próprias. O comando <code>motion assets</code> ajuda a auditar licenças e gerar créditos.</span><span lang="en">Motion Studio's code is licensed under Apache-2.0. However, third-party assets (fonts, icons, illustrations, or models) used in your productions may have specific licenses (such as MIT or CC-BY) requiring attribution or carrying their own terms. The <code>motion assets</code> command helps audit licenses and generate credits.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">13. Preciso instalar o Doop?</span><span lang="en">13. Do I need to install Doop?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">Não. A integração com o Doop é totalmente opcional e não é necessária para criar vídeos, sites ou peças visuais no Motion Studio.</span><span lang="en">No. The Doop integration is completely optional and is not required to create videos, websites, or visual pieces in Motion Studio.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">14. O que é o Motion MCP?</span><span lang="en">14. What is Motion MCP?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">É o servidor MCP (Model Context Protocol) local via <code>stdio</code> incluído no Motion Studio (<code>motion mcp</code>). Ele permite que agentes compatíveis acionem ferramentas de renderização e QA diretamente, com suporte a jobs em background, embora o uso pela CLI funcione sem precisar configurar MCP.</span><span lang="en">It is the local <code>stdio</code> MCP (Model Context Protocol) server included in Motion Studio (<code>motion mcp</code>). It allows compatible agents to invoke rendering and QA tools directly with background job support, though the CLI workflow works without configuring MCP.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">15. Minhas criações ficam armazenadas localmente?</span><span lang="en">15. Are my creations stored locally?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">Sim. Os projetos, composições e arquivos renderizados são gravados localmente nas pastas do seu projeto (como <code>motion/projects/</code> e <code>motion/out/</code>). Lembre-se de que os prompts enviados ao seu agente de IA seguem as políticas de privacidade do provedor desse agente.</span><span lang="en">Yes. Projects, compositions, and rendered files are saved locally in your project folders (such as <code>motion/projects/</code> and <code>motion/out/</code>). Keep in mind that prompts sent to your AI agent follow that agent provider's privacy policies.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">16. Preciso de uma GPU dedicada?</span><span lang="en">16. Do I need a dedicated GPU?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">Não para os fluxos padrão de HTML/CSS, motion 2D, carrosséis e edição de vídeo, que rodam em CPU com Chromium e FFmpeg. Uma GPU pode ajudar apenas em renderizações 3D mais pesadas (Three.js/WebGL ou Blender).</span><span lang="en">Not for standard HTML/CSS, 2D motion, carousels, and video editing workflows, which run on CPU with Chromium and FFmpeg. A GPU is only helpful for heavier 3D rendering (Three.js/WebGL or Blender).</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">17. Posso criar minhas próprias Skills?</span><span lang="en">17. Can I create my own Skills?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">Sim. O repositório documenta como adicionar e estruturar novas Skills (<code>docs/ADDING_SKILLS.md</code>), seguindo o padrão aberto de Skills compatível com os principais agentes.</span><span lang="en">Yes. The repository documents how to add and structure new Skills (<code>docs/ADDING_SKILLS.md</code>), following the open Skills standard compatible with major agents.</span></p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span lang="pt-BR">18. Como contribuir com o projeto?</span><span lang="en">18. How can I contribute to the project?</span></summary>
+      <div class="faq-a">
+        <p><span lang="pt-BR">Você pode abrir issues, sugerir melhorias, enviar pull requests ou compartilhar novas Skills diretamente no repositório oficial do GitHub: <a href="{{GH}}" rel="noopener" target="_blank">mateusarcedev/motion-studio</a>.</span><span lang="en">You can open issues, suggest improvements, submit pull requests, or share new Skills directly on the official GitHub repository: <a href="{{GH}}" rel="noopener" target="_blank">mateusarcedev/motion-studio</a>.</span></p>
+      </div>
+    </details>
+  </div>
 </section>
 
 <section id="contact" class="cta">
@@ -1136,8 +1307,19 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
       }
     });
 
-    // 2. CATEGORY FILTERS
+    // 2. CATEGORY FILTERS (with automatic counts & multi-category token matching)
     filterBtns.forEach(function(btn){
+      var f = btn.getAttribute("data-filter");
+      var countEl = btn.querySelector(".gfilter-count");
+      if (countEl) {
+        var count = cards.filter(function(card){
+          if (f === "all") return true;
+          var cats = (card.getAttribute("data-category") || "").trim().split(/\s+/);
+          return cats.indexOf(f) !== -1;
+        }).length;
+        countEl.textContent = " (" + count + ")";
+      }
+
       btn.addEventListener("click", function(){
         var filter = btn.getAttribute("data-filter");
         filterBtns.forEach(function(b){
@@ -1147,7 +1329,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
         });
 
         cards.forEach(function(card){
-          var cats = card.getAttribute("data-category") || "";
+          var cats = (card.getAttribute("data-category") || "").trim().split(/\s+/);
           var match = (filter === "all") || (cats.indexOf(filter) !== -1);
           card.classList.toggle("is-hidden", !match);
         });
@@ -1163,7 +1345,9 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
 
       activeModalSlides = zoomBtns.map(function(b){
         return {
+          type: b.getAttribute("data-type") || "image",
           src: b.getAttribute("data-src") || "",
+          poster: b.getAttribute("data-poster") || "",
           caption: b.getAttribute("data-caption") || "",
           alt: b.getAttribute("data-alt") || "",
           title: title

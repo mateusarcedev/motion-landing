@@ -143,7 +143,7 @@ try {
     sectionMeta.spotlights.some((s) => s.includes("Máquinas de Estados")),
     "Máquinas de Estados spotlight present"
   );
-  assert.equal(sectionMeta.cardIds.length, 7, "7 gallery cards expected");
+  assert.equal(sectionMeta.cardIds.length, 10, "10 gallery cards expected");
   results.sectionVerification = sectionMeta;
   console.log("  ✓ Section title, subtitle, spotlights, and 7 cards verified.");
 
@@ -282,10 +282,27 @@ try {
     "travessia-carousel",
     "design-system-carousel",
     "brand-details-carousel",
+    "herbario-web-carousel",
   ]);
-  await testFilter("3d-web", ["travessia-carousel"]);
-  await testFilter("motion", ["state-machines-acts", "teaser-frames"]);
-  await testFilter("posts", ["post-reflow-multiratio", "story-safe-zones"]);
+  await testFilter("3d", ["travessia-carousel"]);
+  await testFilter("web", ["travessia-carousel", "herbario-web-carousel"]);
+  await testFilter("video", [
+    "state-machines-acts",
+    "teaser-frames",
+    "herbario-institutional-video",
+    "herbario-vertical-video",
+  ]);
+  await testFilter("motion", [
+    "state-machines-acts",
+    "teaser-frames",
+    "herbario-institutional-video",
+    "herbario-vertical-video",
+  ]);
+  await testFilter("posts-stories", [
+    "post-reflow-multiratio",
+    "story-safe-zones",
+    "herbario-vertical-video",
+  ]);
   await testFilter("all", [
     "travessia-carousel",
     "design-system-carousel",
@@ -294,6 +311,9 @@ try {
     "state-machines-acts",
     "teaser-frames",
     "story-safe-zones",
+    "herbario-institutional-video",
+    "herbario-vertical-video",
+    "herbario-web-carousel",
   ]);
   results.filters = "Passed (all, carousels, 3d-web, motion, posts)";
   console.log("  ✓ Category filters verified for all pills.");
@@ -409,7 +429,7 @@ try {
       h2: sec?.querySelector(".intro h2")?.textContent?.trim(),
       sub: sec?.querySelector(".intro .intro-sub")?.textContent?.trim(),
       allBtn: document.querySelector('.gfilter-btn[data-filter="all"]')?.textContent?.trim(),
-      postsBtn: document.querySelector('.gfilter-btn[data-filter="posts"]')?.textContent?.trim(),
+      postsBtn: document.querySelector('.gfilter-btn[data-filter="posts-stories"]')?.textContent?.trim(),
     };
   });
   assert.equal(enMeta.h2, "Creation Gallery");
@@ -417,8 +437,8 @@ try {
     enMeta.sub,
     "Explore videos, carousels, artwork, and interactive experiences made with MOTION Studio."
   );
-  assert.equal(enMeta.allBtn, "All");
-  assert.equal(enMeta.postsBtn, "Posts & Stories");
+  assert.equal(enMeta.allBtn, "All (10)");
+  assert.equal(enMeta.postsBtn, "Posts & Stories (3)");
   await page.screenshot({ path: path.join(reviewDir, "gallery-en-desktop.png") });
   console.log("  ✓ Light theme and English route verified.");
 
