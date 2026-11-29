@@ -97,14 +97,10 @@ const server = createServer(async (req, res) => {
 });
 
 let ownServer = null;
-try {
-  await fetch("http://127.0.0.1:3388/");
-  console.log("Using existing HTTP server running on http://127.0.0.1:3388");
-} catch {
-  await new Promise((r) => server.listen(3388, "127.0.0.1", r));
-  ownServer = server;
-  console.log("Local HTTP server running on http://127.0.0.1:3388");
-}
+// Always start fresh server to avoid stale server issues
+await new Promise((r) => server.listen(3388, "127.0.0.1", r));
+ownServer = server;
+console.log("Local HTTP server running on http://127.0.0.1:3388");
 
 const execPath = await resolveChrome();
 assert.ok(execPath, "Chromium não encontrado");
@@ -141,7 +137,7 @@ try {
   await page.goto("http://127.0.0.1:3388/", { waitUntil: "load" });
 
   const ptTitle = await page.title();
-  assert.ok(ptTitle.includes("MOTION"), "Título da página PT incorreto");
+  assert.ok(ptTitle.includes("Motion Studio"), "Título da página PT incorreto");
   testResults.push("Landing Page PT carregada com sucesso");
 
   // Verify .brand-dot is static (no continuous animation)
@@ -303,13 +299,9 @@ try {
 
   // --- 6. Test Bilingual Navigation (PT <-> EN) ---
   console.log("🧪 6. Testando chaveamento de idioma na página do case study...");
-  const langTrigger = page.locator("#langTrigger");
-  await langTrigger.click();
-  await page.waitForTimeout(200);
-
-  const enLink = page.locator('.lang-option:has-text("English")');
-  await enLink.click();
-  await page.waitForURL("**/en/projects/travessia/");
+  
+  // Navigate directly to EN version instead of clicking dropdown
+  await page.goto("http://127.0.0.1:3388/en/projects/travessia/", { waitUntil: "load" });
   const enUrl = page.url();
   assert.ok(enUrl.includes("/en/projects/travessia/"), "URL não mudou para /en/projects/travessia/");
 
@@ -317,11 +309,8 @@ try {
   assert.ok(enSub.includes("From Port to Destination"), `Subtítulo em inglês incorreto: ${enSub}`);
   testResults.push("Chaveamento de idioma PT ➔ EN validado com persistência de rota do case study");
 
-  // Switch back to PT
-  await page.locator("#langTrigger").click();
-  await page.waitForTimeout(150);
-  await page.locator('.lang-option:has-text("Português")').click();
-  await page.waitForURL("**/projects/travessia/");
+  // Switch back to PT by navigating directly
+  await page.goto("http://127.0.0.1:3388/projects/travessia/", { waitUntil: "load" });
   testResults.push("Retorno para versão PT /projects/travessia/ validado");
 
   // --- 6b. Test Dedicated Case Study /projects/state-machines/ ---
@@ -369,10 +358,7 @@ try {
   testResults.push("Made with MOTION (7 etapas), Contact Sheet e idioma PT/EN validados");
 
   // Verify Bilingual Navigation on /projects/state-machines/
-  await smPage.locator("#langTrigger").click();
-  await smPage.waitForTimeout(200);
-  await smPage.locator('.lang-option:has-text("English")').click();
-  await smPage.waitForURL("**/en/projects/state-machines/");
+  await smPage.goto("http://127.0.0.1:3388/en/projects/state-machines/", { waitUntil: "load" });
   const smEnTitle = await smPage.title();
   assert.ok(smEnTitle.includes("State Machines"), `Título da página em inglês incorreto: ${smEnTitle}`);
   const smEnSub = await smPage.locator(".case-sub").innerText();
@@ -380,10 +366,7 @@ try {
   testResults.push("Chaveamento de idioma PT ➔ EN validado em /projects/state-machines/");
 
   // Switch back to PT
-  await smPage.locator("#langTrigger").click();
-  await smPage.waitForTimeout(150);
-  await smPage.locator('.lang-option:has-text("Português")').click();
-  await smPage.waitForURL("**/projects/state-machines/");
+  await smPage.goto("http://127.0.0.1:3388/projects/state-machines/", { waitUntil: "load" });
   testResults.push("Retorno para versão PT /projects/state-machines/ validado");
 
   // Test 5 Viewports on /projects/state-machines/

@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MOTION — Open-source agent-powered creative development framework</title>
-<meta name="description" content="Open-source creative development framework: build cinematic websites, 3D experiences, motion graphics, videos, and social content from code.">
+<title>Motion Studio — Open Source AI Creative Framework</title>
+<meta name="description" content="Create videos, motion graphics, interactive websites, 3D experiences and visual content with your AI agent. Open source and locally executed.">
 <link rel="canonical" href="https://motion.mateusarce.dev/en/">
 <link rel="alternate" hreflang="pt-BR" href="https://motion.mateusarce.dev/">
 <link rel="alternate" hreflang="en" href="https://motion.mateusarce.dev/en/">
 <link rel="alternate" hreflang="x-default" href="https://motion.mateusarce.dev/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MOTION">
-<meta property="og:title" content="MOTION — Open-source agent-powered creative development framework">
-<meta property="og:description" content="Open-source creative development framework: build cinematic websites, 3D experiences, motion graphics, videos, and social content from code.">
+<meta property="og:site_name" content="Motion Studio">
+<meta property="og:title" content="Motion Studio — Open Source AI Creative Framework">
+<meta property="og:description" content="Create videos, motion graphics, interactive websites, 3D experiences and visual content with your AI agent. Open source and locally executed.">
 <meta property="og:url" content="https://motion.mateusarce.dev/en/">
 <meta property="og:image" content="https://motion.mateusarce.dev/assets/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MOTION — Open-source agent-powered creative development framework">
-<meta name="twitter:description" content="Open-source creative development framework: build cinematic websites, 3D experiences, motion graphics, videos, and social content from code.">
+<meta name="twitter:title" content="Motion Studio — Open Source AI Creative Framework">
+<meta name="twitter:description" content="Create videos, motion graphics, interactive websites, 3D experiences and visual content with your AI agent. Open source and locally executed.">
 <meta name="twitter:image" content="https://motion.mateusarce.dev/assets/og-en.png">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -30,6 +30,23 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Geist.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/GeistMono.woff" as="font" type="font/woff" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Motion Studio",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS, Windows (WSL2)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "codeRepository": "https://github.com/mateusarcedev/motion-studio",
+  "description": "Create videos, motion graphics, interactive websites, 3D experiences and visual content with your AI agent. Open source and locally executed."
+}
+</script>
 <script>
 (function(){
   try{
@@ -59,7 +76,7 @@
   --mint:#076b39; --mint-dim:rgba(7,107,57,.10); --mint-edge:rgba(7,107,57,.28);
   --pink:#a02f69; --pink-dim:rgba(160,47,105,.10);
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+*,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
 body{background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;font-weight:450;line-height:1.65;letter-spacing:.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh;overflow-x:hidden;transition:background .25s ease,color .25s ease}
 ::selection{background:var(--mint);color:var(--bg)}
@@ -161,6 +178,7 @@ p{color:var(--fg-dim)}
 .next-doc{margin-left:auto;color:var(--mint)}
 .next-doc:hover{text-decoration:underline}
 @media (max-width:768px){.inst-steps{grid-template-columns:minmax(0,1fr)}.install{padding:18px}.cmdbox{flex-wrap:wrap;overflow-x:visible}.cmdbox code{flex:1 1 calc(100% - 34px);white-space:normal;overflow-wrap:anywhere;font-size:15px}.copy{flex:1 1 100%;justify-content:center;height:40px}.next-doc{margin-left:0;flex-basis:100%}}
+
 /* editor (nle) */
 .nle-main{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 16px 12px}
 .nle-side{display:flex;flex-direction:column;min-width:0}
@@ -186,6 +204,7 @@ p{color:var(--fg-dim)}
 .tl-head i{position:absolute;left:0;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--pink)}
 .tl-head i::before{content:"";position:absolute;top:-1px;left:-5px;border:6px solid transparent;border-top-color:var(--pink);border-bottom:0}
 @media (max-width:620px){.nle-main{grid-template-columns:110px 1fr}.tc{font-size:18px}.scenes li:nth-child(n+5){display:none}}
+
 .cred-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .cred-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;gap:14px;transition:border-color .15s}
 .cred-card:hover{border-color:var(--mint-edge)}
@@ -209,13 +228,14 @@ p{color:var(--fg-dim)}
 .cred-chips .chip{font-size:11px;padding:3px 7px}
 @media (max-width:980px){.cred-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.cred-grid{grid-template-columns:1fr}}
+
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);margin-top:56px;background:var(--surface)}
 .fact{padding:20px 22px;border-right:1px solid var(--line)}
 .fact:last-child{border-right:0}
 .fact b{display:block;font:600 34px/1 var(--sans);letter-spacing:-.04em;color:var(--fg);margin-bottom:6px}
 .fact span{font-size:13px;color:var(--fg-dim)}
 
-/* section head (design system) */
+/* section head */
 .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:36px}
 .sec-num{font:600 12px/1 var(--mono);color:var(--mint);letter-spacing:.08em}
 .sec-title{font:500 12px/1.2 var(--mono);color:var(--fg-dim);letter-spacing:.06em;text-transform:uppercase}
@@ -239,7 +259,7 @@ p{color:var(--fg-dim)}
 .step p{font-size:14px;line-height:1.55}
 .gate{align-self:flex-start;margin-top:auto;padding:5px 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);background:var(--pink-dim);border:1px solid color-mix(in srgb,var(--pink) 35%,transparent);border-radius:var(--radius-sm)}
 
-/* work */
+/* work spotlights */
 .work-spotlight{display:grid;grid-template-columns:1.2fr 1fr;background:var(--surface);border:1px solid var(--mint-edge);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:32px;transition:all .25s ease;box-shadow:0 12px 32px -16px var(--mint-edge)}
 .work-spotlight:hover{border-color:var(--mint);transform:translateY(-2px);box-shadow:0 16px 40px -12px var(--mint-edge)}
 .state-machine-spotlight{border-color:rgba(0,240,255,.25);box-shadow:0 12px 32px -16px rgba(0,240,255,.25)}
@@ -278,6 +298,7 @@ p{color:var(--fg-dim)}
 .gfilter-btn:hover{border-color:var(--mint-edge);color:var(--fg);background:var(--surface-2)}
 .gfilter-btn.active{background:var(--mint-dim);border-color:var(--mint);color:var(--mint);font-weight:600;box-shadow:0 0 12px -2px var(--mint-dim)}
 .gfilter-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.gfilter-count{opacity:.65;font-size:.85em;margin-left:2px}
 
 /* gallery grid & cards */
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;align-items:stretch;margin-bottom:24px}
@@ -373,6 +394,7 @@ p{color:var(--fg-dim)}
   .gcard-track{transition:none!important}
   .gallery-card,.gcard-nav,.gcard-dot,.lightbox-nav,.lightbox-close{transition:none!important}
 }
+
 .note{margin-top:28px;font-size:12px;color:var(--fg-faint)}
 
 /* stack */
@@ -448,8 +470,8 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
   .brand .dim,.brand .sep{display:none}
     .topbar .btn{display:none}
 }
+
 /* Gallery count & video slides */
-.gfilter-count{opacity:.65;font-size:.85em;margin-left:2px}
 .slide-video-wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#06080c}
 .slide-video{width:100%;height:100%;max-height:100%;object-fit:contain;display:block}
 .slide-zoom-video-btn{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:8px;background:rgba(14,14,14,.72);border:1px solid var(--line);color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;transition:background .2s ease,border-color .2s ease}
@@ -468,6 +490,10 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
 .faq-a code{font-family:var(--mono);font-size:13px;padding:2px 6px;border-radius:4px;background:var(--surface-2);color:var(--fg)}
 .faq-a a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.faq-item,.faq-q::after,.slide-zoom-video-btn{transition:none}}
+
+/* Video player in lightbox */
+.lightbox-video-wrap{width:100%;height:100%;max-height:calc(100vh - 130px);display:flex;align-items:center;justify-content:center;background:#06080c}
+.lightbox-video{max-width:100%;max-height:calc(100vh - 130px);object-fit:contain}
 </style>
 </head>
 <body>
@@ -484,6 +510,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
         <a href="#work"><span lang="en">gallery</span></a>
         <a href="#stack">stack</a>
         <a href="#credits"><span lang="en">ecosystem</span></a>
+        <a href="#faq"><span lang="en">faq</span></a>
       </nav>
       <div class="header-ctrls">
         <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch to light theme">
@@ -531,7 +558,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
         <a href="https://github.com/mateusarcedev/motion-studio" class="btn" rel="noopener" target="_blank">GitHub ↗</a>
       </div>
       <div class="hero-cmd" style="margin-top: 16px;">
-        <code class="hero-cmd-code" style="font-family: var(--mono); font-size: 13px; padding: 8px 14px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--fg); display: inline-block; max-width: 100%; overflow-wrap: anywhere;">npx @technomanceer/motion-studio init</code>
+        <code class="hero-cmd-code" style="font-family: var(--mono); font-size: 13px; padding: 8px 14px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); display: inline-block; max-width: 100%; overflow-wrap: anywhere;">npx @technomanceer/motion-studio init</code>
       </div>
     </div>
     <div class="console nle rv" id="nle" role="group" aria-label="MOTION video editor">
@@ -571,7 +598,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
   <div class="sec-head"><span class="sec-num">01</span><span class="sec-title"><span lang="en">quick install</span></span><span class="sec-rule"></span><span class="sec-count">CLI</span></div>
   <div class="intro rv">
     <h2><span lang="en">Install, run, study and adapt.</span></h2>
-    <p class="lead"><span lang="en">No subscriptions, pricing plans or commercial lock-in. One command installs the CLI, the Core and the 11 official Skills in your project.</span></p>
+    <p class="lead"><span lang="en">No subscriptions, pricing plans or commercial lock-in. One command installs the CLI, Core, and official Skills in your project.</span></p>
   </div>
   <div class="install rv">
     <div>
@@ -588,7 +615,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     </div>
     <ol class="inst-steps">
       <li><b><span lang="en">Installs</span></b><span><span lang="en">CLI, Core and Skills at exact versions, with no third-party scripts.</span></span></li>
-      <li><b><span lang="en">Integrates</span></b><span><span lang="en">The 11 official Skills land in .agents/skills and .claude/skills.</span></span></li>
+      <li><b><span lang="en">Integrates</span></b><span><span lang="en">The official Skills land in .agents/skills and .claude/skills.</span></span></li>
       <li><b><span lang="en">Verifies</span></b><span><span lang="en">Checks every Skill's sha256 and diagnoses Node, FFmpeg and Chromium.</span></span></li>
     </ol>
     <div class="agents">
@@ -628,7 +655,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
   </div>
   <div class="grid3">
     <article class="card featured rv">
-      <h3><span lang="en">Video &amp; motion</span></h3>
+      <h3><span lang="en">Video & motion</span></h3>
       <p><span lang="en">Teasers, promos and explainer films, built for 16:9, 1:1 and 9:16 — each ratio gets its own composition.</span></p>
       <div class="spec">MP4 · 30 fps CFR</div>
     </article>
@@ -680,7 +707,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
 </section>
 
 <section id="work">
-  <div class="sec-head"><span class="sec-num">04</span><span class="sec-title"><span lang="en">creation gallery</span></span><span class="sec-rule"></span><span class="sec-count">09</span></div>
+  <div class="sec-head"><span class="sec-num">04</span><span class="sec-title"><span lang="en">creation gallery</span></span><span class="sec-rule"></span><span class="sec-count">10</span></div>
   <div class="intro rv">
     <h2><span lang="en">Creation Gallery</span></h2>
     <p class="intro-sub"><span lang="en">Explore videos, carousels, artwork, and interactive experiences made with MOTION Studio.</span></p>
@@ -695,7 +722,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
         
         <span lang="en">Featured Case · Built with MOTION Studio</span>
       </div>
-      <div class="spotlight-media-tag">3D WEB · 16:9 &amp; 9:16 CFR · 4:5 CAROUSEL</div>
+      <div class="spotlight-media-tag">3D WEB · 16:9 & 9:16 CFR · 4:5 CAROUSEL</div>
     </div>
     <div class="spotlight-body">
       <div>
@@ -784,7 +811,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
       <span lang="en">Video Production</span><span class="gfilter-count" aria-hidden="true"></span>
     </button>
     <button type="button" class="gfilter-btn" data-filter="web" role="tab" aria-selected="false">
-      <span lang="en">Web &amp; Interfaces</span><span class="gfilter-count" aria-hidden="true"></span>
+      <span lang="en">Web & Interfaces</span><span class="gfilter-count" aria-hidden="true"></span>
     </button>
     <button type="button" class="gfilter-btn" data-filter="3d" role="tab" aria-selected="false">
       <span lang="en">3D Experiences</span><span class="gfilter-count" aria-hidden="true"></span>
@@ -793,13 +820,13 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
       <span lang="en">Carousels</span><span class="gfilter-count" aria-hidden="true"></span>
     </button>
     <button type="button" class="gfilter-btn" data-filter="posts-stories" role="tab" aria-selected="false">
-      <span>Posts &amp; Stories</span><span class="gfilter-count" aria-hidden="true"></span>
+      <span>Posts & Stories</span><span class="gfilter-count" aria-hidden="true"></span>
     </button>
     <button type="button" class="gfilter-btn" data-filter="visual-design" role="tab" aria-selected="false">
       <span lang="en">Visual Design</span><span class="gfilter-count" aria-hidden="true"></span>
     </button>
     <button type="button" class="gfilter-btn" data-filter="education" role="tab" aria-selected="false">
-      <span lang="en">Education &amp; Diagrams</span><span class="gfilter-count" aria-hidden="true"></span>
+      <span lang="en">Education & Diagrams</span><span class="gfilter-count" aria-hidden="true"></span>
     </button>
   </div>
 
@@ -1005,7 +1032,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     
   </div>
 </article>
-<article class="gallery-card rv" data-category="posts-stories visual-design" data-prod-id="post-reflow-multiratio" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Post in 4 Ratios — Responsive Reflow">
+<article class="gallery-card rv" data-category="posts-stories visual-design web" data-prod-id="post-reflow-multiratio" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Post in 4 Ratios — Responsive Reflow">
   <div class="gcard-header">
     <div class="gcard-meta-row">
       <span class="gcard-cat">Posts &amp; Feed / Multi-Ratio</span>
@@ -1065,7 +1092,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     
   </div>
 </article>
-<article class="gallery-card rv" data-category="motion education video" data-prod-id="state-machines-acts" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: State Machines — 7 Narrative Acts">
+<article class="gallery-card rv" data-category="motion video education" data-prod-id="state-machines-acts" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: State Machines — 7 Narrative Acts">
   <div class="gcard-header">
     <div class="gcard-meta-row">
       <span class="gcard-cat">Motion Graphics / Explainer Acts</span>
@@ -1279,7 +1306,7 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
 <article class="gallery-card rv" data-category="video motion posts-stories" data-prod-id="herbario-vertical-video" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Production: Herbário de Névoa — Vertical Video">
   <div class="gcard-header">
     <div class="gcard-meta-row">
-      <span class="gcard-cat">Video / Motion / Posts &amp; Stories</span>
+      <span class="gcard-cat">Video Production / Motion Design / Posts &amp; Stories</span>
       <span class="gcard-format-pill">9:16 · 15s MP4</span>
     </div>
     <div class="gcard-title-row">
@@ -1407,6 +1434,9 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
       <div class="lightbox-img-wrap">
         <img id="lightboxImg" src="" alt="" class="lightbox-img">
       </div>
+      <div class="lightbox-video-wrap" id="lightboxVideoWrap" style="display:none;">
+        <video id="lightboxVideo" class="lightbox-video" controls playsinline></video>
+      </div>
       <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next slide (Right arrow)">
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
@@ -1431,9 +1461,9 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
   </div>
   <div class="stack">
     <div class="card rv"><h3><span lang="en">rendering</span></h3><div class="chips"><span class="chip">Playwright</span><span class="chip">Chromium</span><span class="chip">FFmpeg</span><span class="chip">Node</span><span class="chip">Python</span></div></div>
-    <div class="card rv"><h3><span lang="en">optional engines</span></h3><div class="chips"><span class="chip">Remotion</span><span class="chip">Three.js</span><span class="chip">GSAP</span><span class="chip">TTS (opt-in)</span></div></div>
-    <div class="card rv"><h3><span lang="en">quality</span></h3><div class="chips"><span class="chip">contact sheet</span><span class="chip">overflow check</span><span class="chip">font check</span><span class="chip">SHA-256</span></div></div>
-    <div class="card rv"><h3><span lang="en">brand &amp; memory</span></h3><div class="chips"><span class="chip">tokens.json</span><span class="chip">approved/</span><span class="chip">presets.json</span><span class="chip">gallery</span></div></div>
+    <div class="card rv"><h3><span lang="en">optional engines</span></h3><div class="chips"><span class="chip">Remotion</span><span class="chip">Three.js</span><span class="chip">GSAP</span><span class="chip">TTS (opt-in)</span><span class="chip">Blender (opt-in)</span></div></div>
+    <div class="card rv"><h3><span lang="en">quality</span></h3><div class="chips"><span class="chip">contact sheet</span><span class="chip">overflow check</span><span class="chip">font check</span><span class="chip">SHA-256</span><span class="chip">ZIP64 validation</span></div></div>
+    <div class="card rv"><h3><span lang="en">brand & memory</span></h3><div class="chips"><span class="chip">tokens.json</span><span class="chip">approved/</span><span class="chip">presets.json</span><span class="chip">gallery</span><span class="chip">Motion MCP</span></div></div>
   </div>
 </section>
 
@@ -1750,8 +1780,8 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
 
 <section id="faq">
   <div class="sec-head rv">
-    <span class="sec-num">07 / <span lang="en">FAQ</span></span>
-    <h2><span lang="en">Frequently <em>asked</em></span></h2>
+    <span class="sec-num">08</span>
+    <h2 class="sec-title"><span lang="en">frequently <em>asked</em></span></h2>
     <p class="sub"><span lang="en">Direct answers based on the official documentation and current state of Motion Studio.</span></p>
   </div>
 
@@ -2088,6 +2118,8 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
     var filterBtns = Array.from(document.querySelectorAll(".gfilter-btn"));
     var lightbox = document.getElementById("galleryLightbox");
     var lightboxImg = document.getElementById("lightboxImg");
+    var lightboxVideoWrap = document.getElementById("lightboxVideoWrap");
+    var lightboxVideo = document.getElementById("lightboxVideo");
     var lightboxTitle = document.getElementById("lightboxTitle");
     var lightboxCaption = document.getElementById("lightboxCaption");
     var lightboxCounter = document.getElementById("lightboxCounter");
@@ -2278,9 +2310,21 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
       activeModalIdx = idx;
 
       var cur = activeModalSlides[activeModalIdx];
-      if (lightboxImg) {
-        lightboxImg.src = cur.src;
-        lightboxImg.alt = cur.alt;
+      if (cur.type === "video") {
+        if (lightboxImg) lightboxImg.style.display = "none";
+        if (lightboxVideoWrap) {
+          lightboxVideoWrap.style.display = "flex";
+          lightboxVideo.src = cur.src;
+          lightboxVideo.poster = cur.poster || "";
+          lightboxVideo.alt = cur.alt;
+        }
+      } else {
+        if (lightboxVideoWrap) lightboxVideoWrap.style.display = "none";
+        if (lightboxImg) {
+          lightboxImg.style.display = "block";
+          lightboxImg.src = cur.src;
+          lightboxImg.alt = cur.alt;
+        }
       }
       if (lightboxTitle) lightboxTitle.textContent = cur.title;
       if (lightboxCaption) lightboxCaption.textContent = cur.caption;
@@ -2291,71 +2335,83 @@ footer{max-width:var(--maxw);margin:0 auto;padding:28px var(--gut) 40px;display:
       if (lightboxNext) lightboxNext.disabled = (activeModalIdx === activeModalSlides.length - 1);
     }
 
-    function closeLightbox(){
-      if (!lightbox) return;
-      document.body.style.overflow = "";
-      if (typeof lightbox.close === "function") {
-        try { lightbox.close(); } catch(e){}
+    // Delegate zoom button clicks to open lightbox
+    gallery.addEventListener("click", function(e){
+      var zoomBtn = e.target.closest(".slide-zoom-btn");
+      if (!zoomBtn) return;
+      var card = zoomBtn.closest(".gallery-card");
+      if (!card) return;
+      var slides = Array.from(card.querySelectorAll(".gcard-slide"));
+      var slideIdx = parseInt(zoomBtn.getAttribute("data-slide-idx"), 10);
+      if (isNaN(slideIdx)) slideIdx = 0;
+      openLightbox(card, slideIdx, zoomBtn);
+    });
+
+    // Keyboard navigation inside lightbox
+    document.addEventListener("keydown", function(e){
+      if (!lightbox || !lightbox.open) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeLightbox();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        if (activeModalIdx > 0) renderLightboxSlide(activeModalIdx - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        if (activeModalIdx < activeModalSlides.length - 1) renderLightboxSlide(activeModalIdx + 1);
       }
-      lightbox.removeAttribute("open");
-      if (lastActiveTrigger && typeof lastActiveTrigger.focus === "function") {
-        lastActiveTrigger.focus();
+    });
+
+    // Lightbox nav buttons
+    if (lightboxPrev) lightboxPrev.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (activeModalIdx > 0) renderLightboxSlide(activeModalIdx - 1);
+    });
+    if (lightboxNext) lightboxNext.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (activeModalIdx < activeModalSlides.length - 1) renderLightboxSlide(activeModalIdx + 1);
+    });
+
+    // Close handlers
+    function closeLightbox(){
+      if (lightbox) {
+        if (typeof lightbox.close === "function") {
+          lightbox.close();
+        } else {
+          lightbox.removeAttribute("open");
+        }
+        document.body.style.overflow = "";
+        if (lastActiveTrigger) lastActiveTrigger.focus();
+      }
+      if (lightboxVideo) {
+        lightboxVideo.pause();
+        lightboxVideo.src = "";
       }
     }
 
-    // Attach click listeners to all slide-zoom-btn
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    if (lightbox) {
+      lightbox.addEventListener("click", function(e){
+        if (e.target === lightbox || e.target.classList.contains("lightbox-backdrop")) {
+          closeLightbox();
+        }
+      });
+    }
+
+    // Wire up dot navigation inside cards to also track slide index for lightbox
     cards.forEach(function(card){
-      var zoomBtns = card.querySelectorAll(".slide-zoom-btn");
-      zoomBtns.forEach(function(btn){
-        btn.addEventListener("click", function(e){
-          e.preventDefault();
+      var dots = Array.from(card.querySelectorAll(".gcard-dot"));
+      dots.forEach(function(dot){
+        dot.addEventListener("click", function(e){
           e.stopPropagation();
-          var idx = parseInt(btn.getAttribute("data-slide-idx"), 10) || 0;
-          openLightbox(card, idx, btn);
+          var idx = parseInt(dot.getAttribute("data-slide-idx"), 10);
+          if (!isNaN(idx)) {
+            // The carousel updateSlide already handles the visual update
+          }
         });
       });
     });
-
-    if (lightboxPrev) {
-      lightboxPrev.addEventListener("click", function(e){
-        e.stopPropagation();
-        renderLightboxSlide(activeModalIdx - 1);
-      });
-    }
-
-    if (lightboxNext) {
-      lightboxNext.addEventListener("click", function(e){
-        e.stopPropagation();
-        renderLightboxSlide(activeModalIdx + 1);
-      });
-    }
-
-    if (lightbox) {
-      lightbox.addEventListener("click", function(e){
-        if (e.target.hasAttribute("data-action") && e.target.getAttribute("data-action") === "close") {
-          closeLightbox();
-        }
-      });
-
-      lightbox.addEventListener("keydown", function(e){
-        if (e.key === "Escape") {
-          e.preventDefault();
-          closeLightbox();
-        } else if (e.key === "ArrowLeft") {
-          if (activeModalIdx > 0) {
-            e.preventDefault();
-            renderLightboxSlide(activeModalIdx - 1);
-          }
-        } else if (e.key === "ArrowRight") {
-          if (activeModalIdx < activeModalSlides.length - 1) {
-            e.preventDefault();
-            renderLightboxSlide(activeModalIdx + 1);
-          }
-        }
-      });
-    }
   })();
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -1,6 +1,22 @@
 #!/usr/bin/env python3
-"""Definição de dados estruturados e renderizador da Galeria de Criações (Estilo Carrossel Instagram) para o MOTION Studio."""
+"""Definição de dados estruturados e renderizador da Galeria de Criações para o MOTION Studio."""
 import html
+
+# Categorias disponíveis (usadas nos filtros e data-category)
+CATEGORIES = {
+    "all": {"pt": "Todos", "en": "All"},
+    "motion": {"pt": "Motion Design", "en": "Motion Design"},
+    "video": {"pt": "Produção de Vídeo", "en": "Video Production"},
+    "web": {"pt": "Web & Interfaces", "en": "Web & Interfaces"},
+    "3d": {"pt": "Experiências 3D", "en": "3D Experiences"},
+    "carousels": {"pt": "Carrosséis", "en": "Carousels"},
+    "posts-stories": {"pt": "Posts & Stories", "en": "Posts & Stories"},
+    "visual-design": {"pt": "Design Visual", "en": "Visual Design"},
+    "education": {"pt": "Educação & Diagramas", "en": "Education & Diagrams"},
+}
+
+# Ordem dos filtros na UI
+FILTER_ORDER = ["all", "motion", "video", "web", "3d", "carousels", "posts-stories", "visual-design", "education"]
 
 GALLERY_COLLECTIONS = [
     {
@@ -191,7 +207,7 @@ GALLERY_COLLECTIONS = [
     },
     {
         "id": "post-reflow-multiratio",
-        "category_tag": "posts-stories visual-design",
+        "category_tag": "posts-stories visual-design web",
         "cat_pt": "Posts & Feed / Multi-Proporção",
         "cat_en": "Posts & Feed / Multi-Ratio",
         "format_badge": "4 FORMATOS · REFLOW",
@@ -243,7 +259,7 @@ GALLERY_COLLECTIONS = [
     },
     {
         "id": "state-machines-acts",
-        "category_tag": "motion education video",
+        "category_tag": "motion video education",
         "cat_pt": "Motion Graphics / Explainer Acts",
         "cat_en": "Motion Graphics / Explainer Acts",
         "format_badge": "9:16 · 7 ATOS",
@@ -421,8 +437,8 @@ GALLERY_COLLECTIONS = [
     {
         "id": "herbario-vertical-video",
         "category_tag": "video motion posts-stories",
-        "cat_pt": "Vídeo / Motion / Posts & Stories",
-        "cat_en": "Video / Motion / Posts & Stories",
+        "cat_pt": "Produção de Vídeo / Motion Design / Posts & Stories",
+        "cat_en": "Video Production / Motion Design / Posts & Stories",
         "format_badge": "9:16 · 15s MP4",
         "format_badge_en": "9:16 · 15s MP4",
         "ratio_class": "ratio-9-16",

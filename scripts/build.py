@@ -218,7 +218,7 @@ def credits_html(lang):
         card_html = f'''    <article class="card cred-card{featured} rv">
       <div class="cred-header">
         <div class="cred-avatar-wrap">
-          <img src="{avatar_url}" alt="Avatar de {html.escape(who)}" class="cred-avatar" width="50" height="50" loading="lazy" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" />
+          <img src="{avatar_url}" alt="Avatar de {html.escape(who)}" class="cred-avatar" width="50" height="50" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div class="cred-fallback" aria-hidden="true">{html.escape(initials)}</div>
         </div>
         <div class="cred-meta">
@@ -240,12 +240,12 @@ def credits_html(lang):
 
 HEAD = {
     "pt-BR": dict(
-        title="MOTION — Framework criativo open source orientado a agentes",
-        desc="Framework de desenvolvimento criativo open-source: websites cinematográficos, 3D, vídeo CFR, carrosséis e posts em código reproduzível.",
+        title="Motion Studio — Open Source AI Creative Framework",
+        desc="Create videos, motion graphics, interactive websites, 3D experiences and visual content with your AI agent. Open source and locally executed.",
         og="/assets/og-pt.png", path="/", loc="pt_BR"),
     "en": dict(
-        title="MOTION — Open-source agent-powered creative development framework",
-        desc="Open-source creative development framework: build cinematic websites, 3D experiences, motion graphics, videos, and social content from code.",
+        title="Motion Studio — Open Source AI Creative Framework",
+        desc="Create videos, motion graphics, interactive websites, 3D experiences and visual content with your AI agent. Open source and locally executed.",
         og="/assets/og-en.png", path="/en/", loc="en_US"),
 }
 
@@ -260,7 +260,7 @@ def head(lang):
 <link rel="alternate" hreflang="en" href="{URL}/en/">
 <link rel="alternate" hreflang="x-default" href="{URL}/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MOTION">
+<meta property="og:site_name" content="Motion Studio">
 <meta property="og:title" content="{e(h["title"])}">
 <meta property="og:description" content="{e(h["desc"])}">
 <meta property="og:url" content="{URL}{h["path"]}">
@@ -277,20 +277,24 @@ def head(lang):
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Geist.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/fonts/GeistMono.woff" as="font" type="font/woff" crossorigin>'''
-
-def build(lang):
-    s = (SRC / "page.template.html").read_text()
-    drop = "en" if lang == "pt-BR" else "pt-BR"
-    cred, n = credits_html(lang)
-    gallery = render_gallery_html(lang)
-    s = s.replace("{{CREDITS}}", cred).replace("{{NCRED}}", f"{n:02d}")
-    s = s.replace("{{GALLERY}}", gallery)
-    s = re.sub(rf'<span lang="{drop}"[^>]*>.*?</span>', "", s, flags=re.S)
-    s = re.sub(r"@@(.*?)::(.*?)@@", lambda m: m.group(1 if lang == "pt-BR" else 2), s)
-    s = s.replace("{{HEAD}}", head(lang)).replace("{{LANG}}", lang).replace("{{GH}}", GH).replace("{{WAVE}}", WAVE)
-    assert "{{" not in s and "@@" not in s
-    return s
+<link rel="preload" href="/fonts/GeistMono.woff" as="font" type="font/woff" crossorigin>
+<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Motion Studio",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS, Windows (WSL2)",
+  "offers": {{
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }},
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "codeRepository": "https://github.com/mateusarcedev/motion-studio",
+  "description": "{e(h["desc"])}"
+}}
+</script>'''
 
 CASE_HEAD = {
     "pt-BR": dict(
@@ -333,15 +337,6 @@ def case_head(lang):
 <link rel="preload" href="/fonts/Geist.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/GeistMono.woff" as="font" type="font/woff" crossorigin>'''
 
-def build_case(lang):
-    s = (SRC / "case.template.html").read_text()
-    drop = "en" if lang == "pt-BR" else "pt-BR"
-    s = re.sub(rf'<span lang="{drop}"[^>]*>.*?</span>', "", s, flags=re.S)
-    s = re.sub(r"@@(.*?)::(.*?)@@", lambda m: m.group(1 if lang == "pt-BR" else 2), s)
-    s = s.replace("{{CASE_HEAD}}", case_head(lang)).replace("{{LANG}}", lang).replace("{{GH}}", GH)
-    assert "{{" not in s and "@@" not in s
-    return s
-
 CASE_STATE_MACHINES_HEAD = {
     "pt-BR": dict(
         title="Máquinas de Estados — Explainer Motion | MOTION Studio",
@@ -382,6 +377,28 @@ def case_state_machines_head(lang):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Geist.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/GeistMono.woff" as="font" type="font/woff" crossorigin>'''
+
+def build(lang):
+    s = (SRC / "page.template.html").read_text()
+    drop = "en" if lang == "pt-BR" else "pt-BR"
+    cred, n = credits_html(lang)
+    gallery = render_gallery_html(lang)
+    s = s.replace("{{CREDITS}}", cred).replace("{{NCRED}}", f"{n:02d}")
+    s = s.replace("{{GALLERY}}", gallery)
+    s = re.sub(rf'<span lang="{drop}"[^>]*>.*?</span>', "", s, flags=re.S)
+    s = re.sub(r"@@(.*?)::(.*?)@@", lambda m: m.group(1 if lang == "pt-BR" else 2), s)
+    s = s.replace("{{HEAD}}", head(lang)).replace("{{LANG}}", lang).replace("{{GH}}", GH).replace("{{WAVE}}", WAVE)
+    assert "{{" not in s and "@@" not in s
+    return s
+
+def build_case(lang):
+    s = (SRC / "case.template.html").read_text()
+    drop = "en" if lang == "pt-BR" else "pt-BR"
+    s = re.sub(rf'<span lang="{drop}"[^>]*>.*?</span>', "", s, flags=re.S)
+    s = re.sub(r"@@(.*?)::(.*?)@@", lambda m: m.group(1 if lang == "pt-BR" else 2), s)
+    s = s.replace("{{CASE_HEAD}}", case_head(lang)).replace("{{LANG}}", lang).replace("{{GH}}", GH)
+    assert "{{" not in s and "@@" not in s
+    return s
 
 def build_state_machines_case(lang):
     s = (SRC / "case-state-machines.template.html").read_text()

@@ -285,7 +285,7 @@ try {
     "herbario-web-carousel",
   ]);
   await testFilter("3d", ["travessia-carousel"]);
-  await testFilter("web", ["travessia-carousel", "herbario-web-carousel"]);
+  await testFilter("web", ["travessia-carousel", "herbario-web-carousel", "post-reflow-multiratio"]);
   await testFilter("video", [
     "state-machines-acts",
     "teaser-frames",

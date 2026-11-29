@@ -2,7 +2,7 @@
   "sectionVerification": {
     "h2": "Galeria de Criações",
     "sub": "Explore vídeos, carrosséis, artes e experiências produzidas com o MOTION Studio.",
-    "count": "09",
+    "count": "10",
     "spotlights": [
       "TRAVESSIA",
       "Máquinas de Estados"
@@ -22,7 +22,7 @@
       },
       {
         "filter": "web",
-        "text": "Web & Interfaces (2)"
+        "text": "Web & Interfaces (3)"
       },
       {
         "filter": "3d",
@@ -149,7 +149,7 @@
     {
       "id": "herbario-vertical-video",
       "title": "Herbário de Névoa — Vídeo Vertical",
-      "cat": "Vídeo / Motion / Posts & Stories",
+      "cat": "Produção de Vídeo / Motion Design / Posts & Stories",
       "badge": "9:16 · 15s MP4",
       "counter": "1 / 2",
       "numSlides": 2,
